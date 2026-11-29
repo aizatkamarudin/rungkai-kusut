@@ -1,0 +1,386 @@
+<!doctype html>
+<html lang="ms">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>KadKerja · Sistem kad kerja digital untuk bengkel kereta</title>
+<meta name="description" content="KadKerja by Rungkai Kusut: kad kerja digital, sebut harga & invois WhatsApp untuk bengkel kereta di Malaysia. Cuba percuma 14 hari, tiada kad diperlukan.">
+<meta name="theme-color" content="#EEEEF2">
+<meta property="og:title" content="KadKerja · Bengkel tanpa kertas">
+<meta property="og:description" content="Kad kerja, sebut harga WhatsApp dan invois dalam satu telefon. Cuba percuma 14 hari.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://rungkaikusut.com/kadkerja/">
+<meta property="og:site_name" content="Rungkai Kusut">
+<meta property="og:image" content="https://rungkaikusut.com/og-image.png">
+<link rel="canonical" href="https://rungkaikusut.com/kadkerja/">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"KadKerja","applicationCategory":"BusinessApplication","operatingSystem":"Web","url":"https://rungkaikusut.com/kadkerja/","description":"Kad kerja digital, sebut harga dan invois WhatsApp untuk bengkel kereta di Malaysia.","offers":[{"@type":"Offer","price":"49","priceCurrency":"MYR","description":"Bulanan"},{"@type":"Offer","price":"490","priceCurrency":"MYR","description":"Tahunan"}],"publisher":{"@type":"Organization","name":"Rungkai Kusut","url":"https://rungkaikusut.com/"}}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap">
+<style>
+/* Layout: product landing in the app's own visual language. Cool grey ground, white rounded panels, ink black for primary, lime as the single accent. The hero carries a live-looking slice of the app instead of a stock photo. Light theme by design. */
+:root{
+  --ground:#EEEEF2; --card:#FFFFFF; --tile:#F3F3F6; --bar:#E7E7EC; --line:#ECECF0;
+  --ink:#111216; --ink2:#2B2C32; --muted:#7D7E87;
+  --lime:#C8F04B; --lime-ink:#1C2600; --red:#E5533D; --amber:#F2A33A; --amber-bg:#FBEEDB; --amber-ink:#8A5300;
+  --blue-bg:#E4ECFD; --blue-ink:#2A4FA8; --wa:#1F9D55;
+  --f:"Inter",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  --mono:"JetBrains Mono",ui-monospace,"SFMono-Regular",Menlo,Consolas,monospace;
+  color-scheme:light;
+}
+:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+html,body{margin:0}
+body{background:var(--ground);color:var(--ink);font-family:var(--f);font-size:16px;line-height:1.55;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+img{max-width:100%}
+:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
+.wrap{max-width:1200px;margin:0 auto;padding-left:max(20px,env(safe-area-inset-left,0px));padding-right:max(20px,env(safe-area-inset-right,0px))}
+.mono{font-family:var(--mono)}
+.ic svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;display:block}
+
+/* nav */
+.nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;padding-block:14px}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:21;background:var(--ground)}
+.nav-in{background:rgba(255,255,255,.86);backdrop-filter:saturate(1.4) blur(12px);-webkit-backdrop-filter:saturate(1.4) blur(12px);border-radius:999px;padding:8px 8px 8px 16px;display:flex;align-items:center;gap:16px}
+.logo{display:flex;align-items:center;gap:10px;flex:none}
+.mk{width:38px;height:38px;border-radius:11px;background:var(--ink);display:grid;grid-template-columns:1fr 1fr;gap:4px;padding:9px}
+.mk i{border-radius:3px;background:#fff}
+.mk i:nth-child(2){background:var(--lime)}
+.logo b{display:block;font-size:19px;font-weight:600;letter-spacing:-.4px;line-height:1.05}
+.logo small{display:block;font-size:11.5px;color:var(--muted)}
+.links{display:flex;gap:4px;margin:0 auto}
+.links a{padding:8px 14px;border-radius:999px;color:var(--ink2);font-weight:500;font-size:15px}
+.links a:hover{background:var(--tile)}
+.nav-cta{display:flex;gap:8px;flex:none}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;height:48px;padding:0 22px;border-radius:999px;font-weight:500;white-space:nowrap;font-size:15.5px}
+.btn.ink{background:var(--ink);color:#fff}
+.btn.ink:hover{background:#26272d}
+.btn.lime{background:var(--lime);color:var(--lime-ink)}
+.btn.lime:hover{filter:brightness(.97)}
+.btn.ghost{background:var(--tile);color:var(--ink)}
+.btn.white{background:#fff;color:var(--ink)}
+.btn.big{height:58px;padding:0 28px;font-size:17px}
+
+/* hero */
+.hero{padding-block:36px 24px}
+.hero-grid{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:40px;align-items:center}
+.eyebrow{display:inline-flex;align-items:center;gap:8px;background:#fff;border-radius:999px;padding:7px 14px 7px 8px;font-size:14px;font-weight:500}
+.eyebrow span{background:var(--lime);color:var(--lime-ink);border-radius:999px;padding:2px 10px;font-size:12.5px}
+h1{margin:18px 0 0;font-size:clamp(44px,6.4vw,84px);line-height:.98;letter-spacing:-2.8px;font-weight:600;text-wrap:balance}
+h1 em{font-style:normal;background:var(--lime);border-radius:18px;padding:0 .14em;box-decoration-break:clone;-webkit-box-decoration-break:clone}
+.lede{margin:22px 0 0;font-size:19px;color:var(--ink2);max-width:34ch}
+.hero-cta{display:flex;gap:12px;flex-wrap:wrap;margin-top:28px}
+.assure{display:flex;gap:18px;flex-wrap:wrap;margin-top:18px;color:var(--muted);font-size:14.5px}
+.assure span{display:inline-flex;align-items:center;gap:6px}
+.assure span::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--lime);box-shadow:0 0 0 2px var(--ink) inset}
+
+/* hero mock */
+.mock{position:relative;display:flex;flex-direction:column;gap:14px}
+.m-panel{background:var(--card);border-radius:28px;padding:20px;display:flex;flex-direction:column;gap:14px;box-shadow:0 30px 60px -30px rgba(17,18,22,.25)}
+.m-head{display:flex;align-items:center;gap:10px}
+.m-head b{font-size:18px;font-weight:600;flex:1}
+.pill{display:inline-flex;align-items:center;gap:6px;border-radius:999px;padding:4px 12px;font-size:13px;font-weight:500;white-space:nowrap}
+.p-lime{background:var(--lime);color:var(--lime-ink)}
+.p-amber{background:var(--amber);color:#2B1A00}
+.p-blue{background:var(--blue-bg);color:var(--blue-ink)}
+.p-high{background:var(--red);color:#fff}
+.p-med{background:var(--amber-bg);color:var(--amber-ink)}
+.p-grey{background:var(--tile);color:var(--ink2)}
+.p-dot::before{content:"";width:7px;height:7px;border-radius:50%;background:currentColor}
+.m-kpis{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.m-kpi{background:var(--tile);border-radius:18px;padding:12px 14px}
+.m-kpi small{display:block;color:var(--muted);font-size:12.5px}
+.m-kpi b{display:block;font-size:30px;font-weight:600;letter-spacing:-1px;line-height:1.15;font-variant-numeric:tabular-nums}
+.m-kpi.dark{background:var(--ink);color:#fff}
+.m-kpi.dark small{color:#B9BAC1}
+.m-bars{display:flex;gap:6px}
+.m-bars i{height:30px;border-radius:10px;background:var(--tile)}
+.m-row{display:flex;align-items:center;gap:10px;padding:10px 0;border-top:1px solid var(--line);font-size:14px}
+.m-row .plate{flex:none}
+.m-row span.t{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.plate{display:inline-flex;align-items:center;gap:6px;background:#fff;border:1px solid var(--line);border-radius:999px;padding:3px 11px;font-family:var(--mono);font-size:12.5px;font-weight:500;letter-spacing:.6px;white-space:nowrap}
+.plate.solid{background:var(--ink);color:#fff;border-color:var(--ink)}
+.wa{align-self:flex-end;width:min(330px,92%);background:#E7F8EC;border-radius:22px 22px 6px 22px;padding:14px 16px;font-size:14px;color:#123620;box-shadow:0 20px 40px -24px rgba(17,18,22,.35);margin-top:-34px;position:relative}
+.wa b{display:block;font-size:12px;color:var(--wa);margin-bottom:4px;font-weight:600}
+.wa .tm{display:block;text-align:right;font-size:11.5px;color:#4B6E57;margin-top:4px}
+
+/* sections */
+section{padding-block:28px}
+.panel{background:var(--card);border-radius:32px;padding:clamp(22px,4vw,44px)}
+.kicker{font-family:var(--mono);font-size:13px;color:var(--muted);letter-spacing:.4px;text-transform:uppercase}
+h2{margin:8px 0 0;font-size:clamp(30px,3.8vw,48px);line-height:1.05;letter-spacing:-1.4px;font-weight:600;text-wrap:balance;max-width:20ch}
+.sub{color:var(--ink2);font-size:17.5px;max-width:58ch;margin:14px 0 0}
+.pains{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-top:28px}
+.pain{background:var(--tile);border-radius:24px;padding:20px;display:flex;flex-direction:column;gap:10px}
+.pain .q{font-size:19px;font-weight:600;letter-spacing:-.3px;line-height:1.25}
+.pain p{margin:0;color:var(--muted);font-size:15px}
+.pain .fix{margin-top:auto;display:flex;gap:8px;align-items:flex-start;font-size:14.5px;color:var(--ink2);border-top:1px solid var(--bar);padding-top:12px}
+.pain .fix::before{content:"→";font-weight:600}
+
+.steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-top:28px;counter-reset:s}
+.step{border-radius:24px;padding:20px;background:var(--tile);display:flex;flex-direction:column;gap:12px;position:relative}
+.step:nth-child(2){background:var(--lime)}
+.step:nth-child(4){background:var(--ink);color:#fff}
+.step:nth-child(4) p{color:#B9BAC1}
+.step .n{font-family:var(--mono);font-size:13px}
+.step h3{margin:0;font-size:20px;font-weight:600;letter-spacing:-.3px}
+.step p{margin:0;color:var(--ink2);font-size:15px}
+.bar{height:8px;border-radius:999px;background:rgba(17,18,22,.08);overflow:hidden}
+.bar i{display:block;height:100%;background:var(--ink);border-radius:999px}
+.step:nth-child(4) .bar{background:rgba(255,255,255,.18)}
+.step:nth-child(4) .bar i{background:var(--lime)}
+
+.feats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:28px}
+.feat{background:var(--tile);border-radius:24px;padding:22px;display:flex;flex-direction:column;gap:10px}
+.feat .ico{width:46px;height:46px;border-radius:50%;background:#fff;display:grid;place-items:center}
+.feat h3{margin:4px 0 0;font-size:18.5px;font-weight:600;letter-spacing:-.2px}
+.feat p{margin:0;color:var(--ink2);font-size:15px}
+.feat .eg{margin-top:auto;background:#fff;border-radius:16px;padding:10px 12px;font-size:13.5px;color:var(--ink2);display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+
+.split{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px;align-items:stretch}
+.inv{background:var(--tile);border-radius:24px;padding:20px;font-size:14.5px;display:flex;flex-direction:column;gap:10px}
+.inv-h{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.inv-h b{font-size:18px}
+.inv table{width:100%;border-collapse:collapse}
+.inv td{padding:8px 2px;border-bottom:1px solid var(--bar)}
+.inv td.r{text-align:right;font-variant-numeric:tabular-nums}
+.inv tr.tot td{border-bottom:0;font-weight:600;font-size:17px}
+.dark{background:var(--ink);color:#fff;border-radius:32px;padding:clamp(22px,4vw,40px);display:flex;flex-direction:column;gap:16px}
+.dark .kicker{color:#8F909A}
+.dark h2{color:#fff}
+.dark p{color:#C9CAD0;margin:0}
+.dark ul{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:12px}
+.dark li{display:flex;gap:12px;align-items:flex-start}
+.dark li i{width:9px;height:9px;border-radius:50%;flex:none;margin-top:8px}
+
+/* pricing */
+.plans{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:28px;align-items:stretch}
+.plan{border-radius:28px;padding:26px;background:var(--tile);display:flex;flex-direction:column;gap:14px}
+.plan.hi{background:var(--ink);color:#fff}
+.plan .nm{font-weight:600;font-size:17px;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.plan .pr{font-size:52px;font-weight:600;letter-spacing:-2px;line-height:1}
+.plan .pr small{font-size:16px;font-weight:400;letter-spacing:0;color:var(--muted)}
+.plan.hi .pr small{color:#B9BAC1}
+.plan ul{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:10px;font-size:15px}
+.plan li{display:flex;gap:10px}
+.plan li::before{content:"";width:18px;height:18px;border-radius:50%;flex:none;margin-top:2px;background:var(--lime);box-shadow:inset 0 0 0 5px var(--lime),inset 0 0 0 9px var(--ink)}
+.plan .btn{margin-top:auto}
+.plan .note{font-size:13.5px;color:var(--muted)}
+.plan.hi .note{color:#B9BAC1}
+
+/* faq */
+.faq{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:28px;align-items:start}
+details{border-top:1px solid var(--line);padding:18px 0}
+details:last-child{border-bottom:1px solid var(--line)}
+summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;gap:16px;font-weight:600;font-size:17px}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";font-weight:400;font-size:24px;line-height:1;color:var(--muted)}
+details[open] summary::after{content:"–"}
+details p{margin:10px 0 0;color:var(--ink2);max-width:62ch}
+
+/* final cta */
+.final{background:var(--lime);border-radius:36px;padding:clamp(28px,5vw,56px);display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,.7fr);gap:24px;align-items:center}
+.final h2{color:var(--lime-ink);max-width:16ch}
+.final p{color:#3F4A1A;margin:12px 0 0;font-size:17px}
+.final .acts{display:flex;flex-direction:column;gap:10px;align-items:flex-start}
+footer{padding-block:28px 40px;color:var(--muted);font-size:14.5px}
+footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;align-items:center}
+footer nav{display:flex;gap:18px;flex-wrap:wrap}
+footer a:hover{color:var(--ink)}
+
+@media (max-width:1020px){
+  .hero-grid,.split,.faq,.final{grid-template-columns:minmax(0,1fr)}
+  .pains,.steps{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .feats,.plans{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .links{display:none}
+  .nav-cta{margin-left:auto}
+}
+@media (max-width:620px){
+  .pains,.steps,.feats,.plans{grid-template-columns:minmax(0,1fr)}
+  .nav-cta .btn.ghost{display:none}
+  .logo small{display:none}
+  h1{letter-spacing:-1.8px}
+  .lede{font-size:17.5px}
+  .m-kpi b{font-size:24px}
+  .btn.big{width:100%}
+}
+@media (prefers-reduced-motion:no-preference){
+  .wa{animation:pop .5s .3s both cubic-bezier(.2,.9,.3,1.2)}
+  @keyframes pop{from{transform:translateY(10px) scale(.96);opacity:.0001}to{transform:none;opacity:1}}
+}
+</style>
+</head>
+<body>
+
+<header class="nav">
+  <div class="wrap">
+    <div class="nav-in">
+      <a class="logo" href="#top" aria-label="KadKerja"><span class="mk" aria-hidden="true"><i></i><i></i><i></i><i></i></span><span><b>KadKerja</b><small>by Rungkai Kusut</small></span></a>
+      <nav class="links" aria-label="Bahagian"><a href="/" style="color:var(--muted)">← Rungkai Kusut</a><a href="#masalah">Masalah</a><a href="#cara">Cara guna</a><a href="#ciri">Ciri</a><a href="#harga">Harga</a><a href="#soalan">Soalan</a></nav>
+      <div class="nav-cta"><a class="btn ghost" data-app href="https://kadkerja.rungkaikusut.com/">Log masuk</a><a class="btn ink" data-app href="https://kadkerja.rungkaikusut.com/">Cuba percuma</a></div>
+    </div>
+  </div>
+</header>
+
+<main id="top">
+  <section class="hero">
+    <div class="wrap hero-grid">
+      <div>
+        <span class="eyebrow"><span>Baru</span> Untuk bengkel kereta di Malaysia</span>
+        <h1>Bengkel <em>tanpa kertas.</em></h1>
+        <p class="lede">Kad kerja, sebut harga WhatsApp dan invois dalam satu telefon. Pelanggan tahu kereta dah siap tanpa perlu call.</p>
+        <div class="hero-cta"><a class="btn lime big" data-app href="https://kadkerja.rungkaikusut.com/">Cuba percuma 14 hari</a><a class="btn white big" href="#cara">Lihat cara guna</a></div>
+        <div class="assure"><span>Tiada kad diperlukan</span><span>Guna di telefon & komputer</span><span>BM & English</span></div>
+      </div>
+
+      <div class="mock" aria-hidden="true">
+        <div class="m-panel">
+          <div class="m-head"><b>Selamat pagi, Bengkel Contoh</b><span class="pill p-lime">3 perlu tindakan</span></div>
+          <div class="m-kpis">
+            <div class="m-kpi dark"><small>Dalam bengkel</small><b>9</b></div>
+            <div class="m-kpi"><small>Tunggu setuju</small><b>3</b></div>
+            <div class="m-kpi"><small>Diinvois</small><b>RM2,840</b></div>
+          </div>
+          <div class="m-bars"><i style="flex:2;background:var(--tile)"></i><i style="flex:3;background:var(--lime)"></i><i style="flex:3;background:var(--tile)"></i><i style="flex:1;background:var(--ink)"></i></div>
+          <div>
+            <div class="m-row"><span class="plate">BNK 4417</span><span class="t">Sebut harga belum dibalas</span><span class="pill p-high">Tinggi</span></div>
+            <div class="m-row"><span class="plate">WA 7712 K</span><span class="t">Siap, belum diambil</span><span class="pill p-med">Sederhana</span></div>
+            <div class="m-row"><span class="plate">VGT 908</span><span class="t">Servis 70,000 km</span><span class="pill p-blue p-dot">Dalam kerja</span></div>
+          </div>
+        </div>
+        <div class="wa"><b>WhatsApp · dari bengkel anda</b>Salam Cik Mei Ling, kereta WA 7712 K sudah <b style="display:inline;color:inherit;font-size:inherit">SIAP</b> dan boleh diambil. Jumlah bayaran: RM262.40. Terima kasih!<span class="tm">10:42 ✓✓</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="masalah">
+    <div class="wrap">
+      <div class="panel">
+        <div class="kicker">Masalah biasa di bengkel</div>
+        <h2>Kerja bengkel dah cukup sibuk. Kertas jangan tambah serabut.</h2>
+        <div class="pains">
+          <div class="pain"><div class="q">Kad kerja hilang atau tak boleh baca.</div><p>Tulisan tangan, kertas berminyak, tercicir di bawah kereta.</p><div class="fix">Setiap kereta ada kad digital yang tersusun ikut plat.</div></div>
+          <div class="pain"><div class="q">"Bang, kereta saya dah siap?"</div><p>Telefon berbunyi sepanjang hari, kerja tergendala.</p><div class="fix">Satu tekan hantar mesej "Kereta Siap" ke WhatsApp pelanggan.</div></div>
+          <div class="pain"><div class="q">Sebut harga hantar, pelanggan senyap.</div><p>Kereta tersadai atas lif, tak tahu nak teruskan atau tidak.</p><div class="fix">Senarai "Perlu tindakan" ingatkan siapa yang perlu disusul.</div></div>
+          <div class="pain"><div class="q">Invois tulis tangan, kira manual.</div><p>Salah kira, tiada salinan, susah semak bila pelanggan datang semula.</p><div class="fix">Invois bernombor siap dikira, termasuk SST jika berdaftar.</div></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="cara">
+    <div class="wrap">
+      <div class="panel">
+        <div class="kicker">Cara guna</div>
+        <h2>Empat langkah, dari kereta masuk sampai bayar.</h2>
+        <p class="sub">Setiap kereta bergerak di papan kerja anda. Mesej WhatsApp ditulis automatik, anda cuma tekan hantar.</p>
+        <div class="steps">
+          <div class="step"><span class="n">01</span><h3>Kereta masuk</h3><p>Isi plat, model, nombor pelanggan dan masalah. Kurang seminit.</p><div class="bar"><i style="width:15%"></i></div></div>
+          <div class="step"><span class="n">02</span><h3>Hantar sebut harga</h3><p>Tambah upah dan alat ganti. Sebut harga dihantar terus ke WhatsApp pelanggan.</p><div class="bar"><i style="width:35%"></i></div></div>
+          <div class="step"><span class="n">03</span><h3>Pelanggan setuju, kerja jalan</h3><p>Pelanggan balas SETUJU. Tekan satu butang, kereta masuk "Dalam kerja".</p><div class="bar"><i style="width:60%"></i></div></div>
+          <div class="step"><span class="n">04</span><h3>Siap, invois, ambil</h3><p>Hantar "Kereta Siap", keluarkan invois, dan rekod disimpan dalam sejarah kereta.</p><div class="bar"><i style="width:100%"></i></div></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="ciri">
+    <div class="wrap">
+      <div class="panel">
+        <div class="kicker">Ciri</div>
+        <h2>Semua yang bengkel kecil perlukan. Tiada yang serabut.</h2>
+        <div class="feats">
+          <div class="feat"><span class="ico ic"><svg viewBox="0 0 24 24"><rect x="3.5" y="3.5" width="7" height="7" rx="2"/><rect x="13.5" y="3.5" width="7" height="7" rx="2"/><rect x="3.5" y="13.5" width="7" height="7" rx="2"/><rect x="13.5" y="13.5" width="7" height="7" rx="2"/></svg></span><h3>Papan kereta</h3><p>Nampak setiap kereta ikut status: Masuk, Tunggu setuju, Dalam kerja, Siap.</p><div class="eg"><span class="pill p-grey p-dot">Masuk</span><span class="pill p-amber p-dot">Tunggu</span><span class="pill p-blue p-dot">Kerja</span><span class="pill p-lime p-dot">Siap</span></div></div>
+          <div class="feat"><span class="ico ic"><svg viewBox="0 0 24 24"><path d="M20 11.5a8 8 0 0 1-11.6 7.1L4 20l1.4-4.3A8 8 0 1 1 20 11.5z"/></svg></span><h3>WhatsApp siap ditaip</h3><p>Sebut harga, "Kereta Siap" dan invois ditulis automatik. Hantar dari WhatsApp anda sendiri.</p><div class="eg">Tiada aplikasi tambahan untuk pelanggan</div></div>
+          <div class="feat"><span class="ico ic"><svg viewBox="0 0 24 24"><path d="M7 3.5h10a1.5 1.5 0 0 1 1.5 1.5v15l-3-2-3 2-3-2-3 2V5A1.5 1.5 0 0 1 7 3.5z"/><path d="M9 8.5h6M9 12h6"/></svg></span><h3>Invois bernombor & SST</h3><p>Nombor invois automatik, jumlah kecil, SST 8% (jika berdaftar) dan maklumat bayaran bengkel.</p><div class="eg mono">INV-2611-001</div></div>
+          <div class="feat"><span class="ico ic"><svg viewBox="0 0 24 24"><path d="M12 4 2.8 19.5h18.4z"/><path d="M12 10v4.5M12 17.3v.2"/></svg></span><h3>Perlu tindakan</h3><p>Sistem susun kereta yang tertangguh ikut keutamaan, supaya tiada pelanggan terlepas.</p><div class="eg"><span class="pill p-high">Tinggi</span> Sebut harga belum dibalas 28 jam</div></div>
+          <div class="feat"><span class="ico ic"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg></span><h3>Sejarah ikut plat</h3><p>Cari plat, nampak semua lawatan lepas: kerja apa, alat ganti apa, berapa harga.</p><div class="eg"><span class="plate">VGT 908</span> 3 lawatan</div></div>
+          <div class="feat"><span class="ico ic"><svg viewBox="0 0 24 24"><rect x="6.5" y="2.5" width="11" height="19" rx="2.5"/><path d="M10.5 18.5h3"/></svg></span><h3>Telefon & komputer</h3><p>Buka di pelayar, tiada install. Data disegerakkan antara telefon pemilik dan komputer kaunter.</p><div class="eg">Android · iPhone · Windows · Mac</div></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap split">
+      <div class="panel" style="display:flex;flex-direction:column;gap:18px">
+        <div><div class="kicker">Invois</div><h2 style="font-size:clamp(26px,3vw,38px)">Invois kemas, sekali tekan.</h2></div>
+        <div class="inv" aria-label="Contoh invois">
+          <div class="inv-h"><div><b>Bengkel Contoh</b><div style="color:var(--muted);font-size:13.5px">Shah Alam, Selangor</div></div><div style="text-align:right"><div style="color:var(--muted);font-size:12.5px">No. invois</div><b class="mono" style="font-size:15px">INV-2611-001</b></div></div>
+          <div style="color:var(--muted);font-size:13.5px">Cik Mei Ling · <span class="mono">WA 7712 K</span> Toyota Vios 1.5</div>
+          <table>
+            <tr><td>Pemeriksaan sistem cas</td><td class="r">30.00</td></tr>
+            <tr><td>Bateri NS60</td><td class="r">230.00</td></tr>
+            <tr><td style="color:var(--muted)">SST 8% (upah)</td><td class="r" style="color:var(--muted)">2.40</td></tr>
+            <tr class="tot"><td>Jumlah</td><td class="r">RM262.40</td></tr>
+          </table>
+        </div>
+        <p style="margin:0;color:var(--muted);font-size:14px">Contoh. SST hanya dikenakan jika bengkel anda berdaftar dengan Kastam.</p>
+      </div>
+      <div class="dark">
+        <div class="kicker">Data anda</div>
+        <h2 style="font-size:clamp(26px,3vw,38px)">Data bengkel anda, milik anda.</h2>
+        <ul>
+          <li><i style="background:var(--lime)"></i><p>Setiap bengkel hanya boleh melihat data sendiri. Tiada bengkel lain boleh akses.</p></li>
+          <li><i style="background:var(--lime)"></i><p>Kami tidak menjual atau berkongsi data pelanggan anda untuk pemasaran.</p></li>
+          <li><i style="background:var(--amber)"></i><p>Bila percubaan tamat, data kekal. Anda masih boleh melihatnya, dan sambung bila melanggan.</p></li>
+          <li><i style="background:#8F909A"></i><p>Nak berhenti? Emel kami dan semua data bengkel anda dipadam.</p></li>
+        </ul>
+        <a class="btn lime" style="align-self:flex-start;margin-top:auto" href="https://kadkerja.rungkaikusut.com/privacy" data-app-path="/privacy" target="_blank" rel="noopener">Baca Terma & Privasi</a>
+      </div>
+    </div>
+  </section>
+
+  <section id="harga">
+    <div class="wrap">
+      <div class="panel">
+        <div class="kicker">Harga</div>
+        <h2>Mula percuma. Bayar bila dah yakin.</h2>
+        <p class="sub">Satu harga untuk semua ciri. Tiada yuran setup, tiada kontrak.</p>
+        <div class="plans">
+          <div class="plan"><div class="nm">Percubaan</div><div class="pr">RM0<small> · 14 hari</small></div><ul><li>Semua ciri dibuka</li><li>Tiada kad diperlukan</li><li>Data kekal selepas tamat</li></ul><a class="btn ink" data-app href="https://kadkerja.rungkaikusut.com/">Mula percubaan</a></div>
+          <div class="plan hi"><div class="nm">Bulanan</div><div class="pr">RM49<small>/bulan</small></div><ul><li>Kad kerja & kereta tanpa had</li><li>Mesej WhatsApp & invois</li><li>SST, sejarah plat, perlu tindakan</li></ul><a class="btn lime" data-app href="https://kadkerja.rungkaikusut.com/">Cuba percuma dulu</a><div class="note">Bayar dari dalam app selepas percubaan.</div></div>
+          <div class="plan"><div class="nm">Tahunan <span class="pill p-lime">Jimat 2 bulan</span></div><div class="pr">RM490<small>/tahun</small></div><ul><li>Semua dalam Bulanan</li><li>Bersamaan ~RM41 sebulan</li><li>Sekali bayar setahun</li></ul><a class="btn ink" data-app href="https://kadkerja.rungkaikusut.com/">Cuba percuma dulu</a></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="soalan">
+    <div class="wrap">
+      <div class="panel faq">
+        <div><div class="kicker">Soalan lazim</div><h2>Ada soalan?</h2><p class="sub">Emel kami di <span class="mono" style="user-select:all">hello@rungkaikusut.com</span></p></div>
+        <div>
+          <details open><summary>Perlu install aplikasi?</summary><p>Tidak. KadKerja dibuka di pelayar telefon atau komputer. Di telefon, anda boleh tambah ke skrin utama supaya ia dibuka seperti aplikasi.</p></details>
+          <details><summary>Pelanggan saya perlu install apa-apa?</summary><p>Tidak. Pelanggan terima mesej biasa di WhatsApp mereka. Mesej dihantar dari WhatsApp bengkel anda sendiri.</p></details>
+          <details><summary>Apa jadi bila percubaan 14 hari tamat?</summary><p>Data anda kekal dan masih boleh dilihat. Untuk terus tambah dan kemas kini kereta, langgan RM49 sebulan atau RM490 setahun dari dalam app.</p></details>
+          <details><summary>Bengkel saya tak berdaftar SST. Boleh guna?</summary><p>Boleh. SST dimatikan secara lalai. Hidupkan hanya jika bengkel anda berdaftar dengan Kastam, dan masukkan no. pendaftaran SST anda.</p></details>
+          <details><summary>Boleh guna di lebih dari satu telefon?</summary><p>Boleh. Log masuk dengan akaun bengkel yang sama di telefon dan komputer kaunter. Data disegerakkan secara automatik.</p></details>
+          <details><summary>Data saya selamat?</summary><p>Setiap akaun hanya boleh melihat data bengkelnya sendiri. Kami tidak menjual data anda atau data pelanggan anda.</p></details>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <div class="final">
+        <div><h2>Kurangkan kertas. Kurangkan call. Lebih banyak kereta siap.</h2><p>Daftar dalam 1 minit. Percuma 14 hari, tiada kad diperlukan.</p></div>
+        <div class="acts"><a class="btn ink big" data-app href="https://kadkerja.rungkaikusut.com/">Cuba percuma 14 hari</a><a class="btn white" href="#soalan">Ada soalan dulu</a></div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>© 2026 KadKerja by Rungkai Kusut · Kuala Lumpur</span>
+    <nav aria-label="Pautan"><a href="https://kadkerja.rungkaikusut.com/privacy" data-app-path="/privacy">Terma & Privasi</a><a href="/">Rungkai Kusut</a><a href="/#products">Produk lain</a><a data-app href="https://kadkerja.rungkaikusut.com/">Log masuk</a></nav>
+  </div>
+</footer>
+</body>
+</html>
