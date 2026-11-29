@@ -271,6 +271,39 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/assets/site.css?v=3">
+<style>
+/* Products section */
+.prod-grid{display:grid;grid-template-columns:minmax(0,1fr);gap:20px}
+.prodcard{border-radius:30px;padding:clamp(26px,3.4vw,44px);position:relative;overflow:hidden;transform-style:preserve-3d;transition:box-shadow .4s}
+.prodcard:hover{box-shadow:0 40px 80px -30px rgba(19,32,59,.45)}
+.prodcard .tag{display:inline-block;font-size:12px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;padding:6px 12px;border-radius:999px}
+.prodcard h3{font-size:clamp(28px,3.4vw,48px);line-height:1.02;letter-spacing:-.035em;font-weight:800;margin:18px 0 14px}
+.prodcard h3 .serif{font-weight:400}
+.prodcard p{color:var(--muted-d)}
+.prodcard ul{list-style:none;margin:18px 0 22px;display:flex;flex-direction:column;gap:8px;font-size:15px}
+.prodcard li::before{content:"✓ ";font-weight:800}
+.prod-kk{background:var(--ink);color:#fff;display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:center}
+.prod-kk .tag{background:#C8F04B;color:#1C2600}
+.prod-kk h3 .serif{color:#C8F04B}
+.prod-kk .price{display:flex;align-items:baseline;gap:10px;margin:6px 0 22px;color:var(--muted-d);font-size:15px}
+.prod-kk .price b{font-size:34px;font-weight:800;letter-spacing:-.03em;color:#fff}
+.prod-kk .btn-lime{background:#C8F04B;color:#1C2600}
+.prod-kk .btn-lime::before{background:#fff}
+.kk-mock{background:#F3F3F6;color:#111216;border-radius:24px;padding:18px;display:flex;flex-direction:column;gap:12px;font-size:14px}
+.kk-mock .hd{display:flex;align-items:center;justify-content:space-between;gap:10px;font-weight:700}
+.kk-mock .chip{background:#C8F04B;color:#1C2600;border-radius:999px;padding:3px 12px;font-size:12.5px;font-weight:600;white-space:nowrap}
+.kk-mock .kp{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.kk-mock .kp div{background:#fff;border-radius:14px;padding:10px 12px}
+.kk-mock .kp div:first-child{background:#111216;color:#fff}
+.kk-mock .kp small{display:block;font-size:11.5px;opacity:.7}
+.kk-mock .kp b{display:block;font-size:24px;font-weight:700;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+.kk-mock .rw{display:flex;align-items:center;gap:10px;background:#fff;border-radius:14px;padding:10px 12px}
+.kk-mock .pl{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:12.5px;border:1px solid #E7E7EC;border-radius:999px;padding:2px 10px;white-space:nowrap}
+.kk-mock .rw span.t{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.kk-mock .st{border-radius:999px;padding:2px 10px;font-size:12px;font-weight:600;white-space:nowrap}
+.prod-kk li::before{color:#C8F04B}
+@media (max-width:900px){.prod-kk{grid-template-columns:minmax(0,1fr)}}
+</style>
 <script>
   // Mark JS as available (enables loader + animation states). Failsafe: never leave the loader up.
   document.documentElement.classList.add('js');
@@ -306,6 +339,7 @@
       <a href="#services">Services</a>
       <a href="#digital">Digitalisation</a>
       <a href="#works">Works</a>
+      <a href="#products">Products</a>
       <a href="#free-tools">Free tools</a>
       <a href="#why">Why us</a>
       <a href="#faq">FAQ</a>
@@ -323,9 +357,10 @@
     <a href="#services"><small>02</small><span>Services</span></a>
     <a href="#digital"><small>03</small><span>Digitalisation</span></a>
     <a href="#works"><small>04</small><span>Works</span></a>
-    <a href="#free-tools"><small>05</small><span>Free tools</span></a>
-    <a href="#why"><small>06</small><span>Why us</span></a>
-    <a href="#contact"><small>07</small><span>Contact</span></a>
+    <a href="#products"><small>05</small><span>Products</span></a>
+    <a href="#free-tools"><small>06</small><span>Free tools</span></a>
+    <a href="#why"><small>07</small><span>Why us</span></a>
+    <a href="#contact"><small>08</small><span>Contact</span></a>
   </nav>
   <div class="menu-foot"><a href="mailto:hello@rungkaikusut.com">hello@rungkaikusut.com</a><span>Yang kusut, kami rungkai.</span></div>
 </div>
@@ -553,6 +588,38 @@
   <div class="preview" id="preview" aria-hidden="true"><div class="preview-in"><span class="pv-label" id="pvLabel"></span><div class="pv-scr" id="pvScr"></div></div></div>
 </section>
 
+<!-- ============ PRODUCTS ============ -->
+<section class="sec" id="products" style="padding-bottom:0">
+  <div class="wrap">
+    <div class="sec-head">
+      <div>
+        <span class="eyebrow">Produk kami · Our products</span>
+        <h2 class="h2 split-lines">Ready-made systems,<br><span class="serif">ready today.</span></h2>
+      </div>
+      <p class="lead">Software we build once and run for many businesses. Start with a free trial, no setup fee, no contract.</p>
+    </div>
+    <div class="prod-grid">
+      <a href="/kadkerja/" class="prodcard prod-kk tilt">
+        <div>
+          <span class="tag">KadKerja · Bengkel kereta</span>
+          <h3>Bengkel <span class="serif">tanpa kertas.</span></h3>
+          <p>Digital job cards for car workshops. Quotes, "Kereta Siap" messages and invoices go out on WhatsApp in one tap, and nothing gets lost on paper.</p>
+          <ul><li>Job board: Masuk, Tunggu setuju, Dalam kerja, Siap</li><li>WhatsApp quote, ready and invoice messages</li><li>Numbered invoices with SST, history by plate number</li></ul>
+          <div class="price"><b>RM49</b>/month after a 14-day free trial</div>
+          <span class="btn btn-lime">Lihat KadKerja <span class="arr">→</span></span>
+        </div>
+        <div class="kk-mock" aria-hidden="true">
+          <div class="hd"><span>Selamat pagi, Bengkel Contoh</span><span class="chip">3 perlu tindakan</span></div>
+          <div class="kp"><div><small>Dalam bengkel</small><b>9</b></div><div><small>Tunggu setuju</small><b>3</b></div><div><small>Diinvois</small><b>RM2,840</b></div></div>
+          <div class="rw"><span class="pl">BNK 4417</span><span class="t">Sebut harga belum dibalas</span><span class="st" style="background:#E5533D;color:#fff">Tinggi</span></div>
+          <div class="rw"><span class="pl">WA 7712 K</span><span class="t">Siap, belum diambil</span><span class="st" style="background:#FBEEDB;color:#8A5300">Sederhana</span></div>
+          <div class="rw"><span class="pl">VGT 908</span><span class="t">Servis 70,000 km</span><span class="st" style="background:#E4ECFD;color:#2A4FA8">Dalam kerja</span></div>
+        </div>
+      </a>
+    </div>
+  </div>
+</section>
+
 <!-- ============ FREE TOOLS ============ -->
 <section class="sec" id="free-tools">
   <div class="wrap">
@@ -732,6 +799,7 @@
       <nav class="foot-links" aria-label="Footer">
         <a href="#services">Services</a><a href="/data-checker/">Data Checker</a>
         <a href="#works">Works</a><a href="/kos-kerja-manual/">Kalkulator kos</a>
+        <a href="/kadkerja/">KadKerja</a><a href="https://kadkerja.rungkaikusut.com/">KadKerja log in</a>
         <a href="#why">Why us</a><a href="/pdpa-scanner/">PDPA Scanner</a>
         <a href="#contact">Contact</a><a href="mailto:hello@rungkaikusut.com">Email us</a>
       </nav>
