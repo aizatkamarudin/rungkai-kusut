@@ -446,3 +446,30 @@ section{position:relative}
 .mk-grid span,.mk-kpis span{height:34px;border-radius:7px;background:#E3E7F0}
 .mk-bars{flex:1;display:flex;align-items:flex-end;gap:8px;padding-bottom:30px}
 .mk-bars i{flex:1;border-radius:4px 4px 0 0;background:#D5DBE7}
+
+/* ---------- Company profile download ---------- */
+.cp-card{position:relative;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:clamp(28px,5vw,70px);align-items:center;background:var(--ink);color:#fff;border-radius:30px;padding:clamp(28px,4.5vw,64px);overflow:hidden}
+.cp-card::before{content:"";position:absolute;width:520px;height:520px;left:-200px;bottom:-260px;border-radius:50%;background:radial-gradient(circle,rgba(242,181,68,.28),transparent 65%);pointer-events:none}
+.cp-text{position:relative}
+.cp-card .eyebrow{color:var(--gold)}
+.cp-h{font-size:clamp(30px,3.6vw,52px);line-height:1.02;letter-spacing:-.03em;font-weight:800;margin:18px 0 16px}
+.cp-h .serif{color:var(--gold);font-weight:400}
+.cp-text p{color:#C7CFE3;max-width:480px}
+.cp-meta{list-style:none;display:flex;flex-wrap:wrap;gap:6px;margin-top:22px}
+.cp-meta li{font-size:12px;font-weight:700;padding:6px 11px;border-radius:999px;background:rgba(255,255,255,.08)}
+.cp-actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
+.cp-actions .btn-line:hover{color:var(--ink)}
+.cp-actions .btn-line::before{background:#fff}
+.cp-actions .btn-gold .arr{transition:transform .4s var(--ease)}
+.cp-actions .btn-gold:hover .arr{transform:translateY(3px)}
+.cp-stack{position:relative;display:block;aspect-ratio:16/11.5}
+.cp-stack .pg{position:absolute;width:82%;height:auto;border-radius:12px;box-shadow:0 24px 50px -18px rgba(0,0,0,.6),0 0 0 1px rgba(255,255,255,.08);transition:transform .6s var(--ease)}
+.cp-stack .pg1{left:0;bottom:0;transform:rotate(-3deg);z-index:3}
+.cp-stack .pg2{left:9%;top:12%;transform:rotate(2deg);z-index:2}
+.cp-stack .pg3{right:0;top:0;transform:rotate(6deg);z-index:1}
+.cp-stack:hover .pg1{transform:rotate(-5deg) translate(-8px,6px)}
+.cp-stack:hover .pg2{transform:rotate(1deg) translateY(-6px)}
+.cp-stack:hover .pg3{transform:rotate(9deg) translate(10px,-6px)}
+@media (max-width:860px){.cp-card{grid-template-columns:1fr}.cp-stack{max-width:520px;width:100%;margin:0 auto}}
+@media (max-width:520px){.cp-actions .btn{width:100%;justify-content:center}}
+@media (prefers-reduced-motion:reduce){.cp-stack .pg{transition:none}}
