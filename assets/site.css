@@ -473,3 +473,11 @@ section{position:relative}
 @media (max-width:860px){.cp-card{grid-template-columns:1fr}.cp-stack{max-width:520px;width:100%;margin:0 auto}}
 @media (max-width:520px){.cp-actions .btn{width:100%;justify-content:center}}
 @media (prefers-reduced-motion:reduce){.cp-stack .pg{transition:none}}
+
+/* ---------- Clients strip (Works) ---------- */
+.clients{--cg:clamp(36px,5vw,72px);margin-top:56px;padding-top:34px;border-top:1px solid var(--line-d)}
+.client-list{list-style:none;display:flex;flex-wrap:wrap;align-items:center;gap:14px var(--cg);margin-top:22px}
+.client-list li{position:relative;font-size:clamp(26px,3vw,44px);font-weight:800;letter-spacing:-.02em;line-height:1.1;color:#fff;opacity:.82;transition:opacity .3s var(--ease),color .3s var(--ease)}
+.client-list li:hover{opacity:1;color:var(--gold)}
+.client-list li+li::before{content:"";position:absolute;left:calc(var(--cg) / -2 - 4px);top:50%;width:8px;height:8px;margin-top:-4px;border-radius:50%;background:var(--gold)}
+@media (max-width:560px){.client-list{display:grid;grid-template-columns:1fr 1fr}.client-list li+li::before{display:none}}
