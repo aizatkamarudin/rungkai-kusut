@@ -1,0 +1,777 @@
+<!doctype html>
+<html lang="ms">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AutoCatat | Perbelanjaan dicatat sendiri daripada notifikasi pembayaran</title>
+<meta name="description" content="AutoCatat merekod perbelanjaan anda secara automatik daripada notifikasi TNG eWallet, MAE, CIMB OCTO, Grab dan Shopee. Percuma, tiada akaun, dan data kekal dalam telefon anda.">
+<meta name="theme-color" content="#14382B">
+<link rel="canonical" href="https://rungkaikusut.com/autocatat/">
+<meta property="og:site_name" content="Rungkai Kusut">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://rungkaikusut.com/autocatat/">
+<meta property="og:title" content="AutoCatat: belanja anda, tercatat sendiri">
+<meta property="og:description" content="Rekod perbelanjaan automatik daripada notifikasi pembayaran. Data kekal dalam telefon anda.">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Instrument+Serif:ital@1&display=swap" rel="stylesheet">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"SoftwareApplication","name":"AutoCatat","operatingSystem":"Android, iOS","applicationCategory":"FinanceApplication","offers":{"@type":"Offer","price":"0","priceCurrency":"MYR"},"inLanguage":["ms","en"],"url":"https://rungkaikusut.com/autocatat/","author":{"@type":"Organization","name":"Rungkai Kusut","url":"https://rungkaikusut.com/"}}
+</script>
+<style>
+:root{
+  --page:#FFFFFF; --surface:#F4F5F1; --line:#E6E8E2; --ink:#111A15; --muted:#6A716B; --faint:#A3A9A3;
+  --deep:#14382B; --deep-2:#1D4A39; --brand:#2E9E5B; --mint:#D6F1CB; --mint-s:#9BDB86;
+  --sky:#D7E6FB; --sky-d:#2A5BC9; --peach:#FBD8C8; --cream:#FCEFD3; --lilac:#E8E0FB;
+  --inflow:#1F8A4C; --danger:#D8343C; --warn:#C77A12;
+  --max:1200px; --gut:clamp(18px,4vw,44px); --ease:cubic-bezier(.22,1,.36,1);
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;overflow-x:clip}
+body{font-family:Inter,system-ui,sans-serif;background:var(--page);color:var(--ink);line-height:1.55;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+img{display:block;max-width:100%}
+a{color:inherit;text-decoration:none}
+.wrap{max-width:var(--max);margin:0 auto;padding:0 var(--gut)}
+.serif{font-family:"Instrument Serif",Georgia,serif;font-style:italic;font-weight:400;letter-spacing:-.01em}
+.eyebrow{display:inline-flex;align-items:center;gap:8px;font-size:12px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--brand)}
+.eyebrow::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--brand);box-shadow:0 0 0 4px rgba(46,158,91,.18)}
+h1,h2,h3{letter-spacing:-.035em;line-height:1.04}
+h2{font-size:clamp(34px,5.4vw,68px);font-weight:800}
+h2 .serif{color:var(--brand)}
+.lead{font-size:clamp(16px,1.4vw,19px);color:var(--muted);max-width:560px}
+.en{display:block;font-size:14px;color:var(--faint);margin-top:8px}
+section{position:relative}
+.sec{padding:clamp(80px,11vw,150px) 0}
+.head{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:24px 60px;align-items:end;margin-bottom:clamp(40px,6vw,72px)}
+.head h2{margin-top:16px}
+@media (max-width:860px){.head{grid-template-columns:1fr}}
+
+.btn{display:inline-flex;align-items:center;gap:10px;padding:15px 24px;border-radius:999px;font-weight:700;font-size:15px;border:0;cursor:pointer;transition:transform .35s var(--ease),box-shadow .35s var(--ease),background .3s;white-space:nowrap}
+.btn:hover{transform:translateY(-3px)}
+.btn-deep{background:var(--deep);color:#fff;box-shadow:0 12px 30px -12px rgba(20,56,43,.6)}
+.btn-deep:hover{background:var(--brand)}
+.btn-soft{background:var(--surface);color:var(--deep)}
+.btn-soft:hover{background:var(--mint)}
+.btn-mint{background:var(--mint-s);color:var(--deep)}
+.btn-mint:hover{background:#fff}
+
+/* reveal */
+.js .rv{opacity:0;transform:translateY(40px);transition:opacity 1s var(--ease),transform 1s var(--ease)}
+.js .rv.in{opacity:1;transform:none}
+.js .rv.d1{transition-delay:.08s}.js .rv.d2{transition-delay:.16s}.js .rv.d3{transition-delay:.24s}
+
+/* ---------- header ---------- */
+.hdr{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.82);backdrop-filter:blur(14px) saturate(1.5);-webkit-backdrop-filter:blur(14px) saturate(1.5);border-bottom:1px solid transparent;transition:border-color .3s}
+.hdr.solid{border-color:var(--line)}
+.hdr .wrap{display:flex;align-items:center;justify-content:space-between;height:72px;gap:16px}
+.brand{display:flex;align-items:center;gap:10px;font-weight:800;font-size:17px;letter-spacing:-.02em}
+.brand svg{width:34px;height:34px;flex:none}
+.brand small{display:block;font-size:11px;font-weight:600;color:var(--muted);letter-spacing:.02em;margin-top:-2px}
+.hdr nav{display:flex;gap:4px;font-size:14px;font-weight:600;color:var(--muted)}
+.hdr nav a{padding:8px 12px;border-radius:999px;transition:background .25s,color .25s}
+.hdr nav a:hover{background:var(--surface);color:var(--ink)}
+.hdr .btn{padding:11px 18px;font-size:14px}
+@media (max-width:900px){.hdr nav{display:none}}
+@media (max-width:440px){.hdr .btn{display:none}}
+
+/* ---------- phone mockup ---------- */
+.phone{--w:300px;width:var(--w);height:calc(var(--w)*2.08);border-radius:calc(var(--w)*.15);background:#0d1410;padding:calc(var(--w)*.033);box-shadow:0 50px 90px -30px rgba(17,26,21,.45),0 0 0 1.5px #2a332d inset;position:relative;flex:none}
+.phone::before{content:"";position:absolute;top:calc(var(--w)*.06);left:50%;width:28%;height:calc(var(--w)*.075);background:#0d1410;border-radius:999px;transform:translateX(-50%);z-index:5}
+.scr{position:relative;width:100%;height:100%;border-radius:calc(var(--w)*.12);background:var(--page);overflow:hidden;font-size:calc(var(--w)*.043);line-height:1.35;color:var(--ink)}
+.scr-in{position:absolute;inset:0;padding:3.6em 1.1em 5.6em;overflow:hidden}
+.sb{position:absolute;top:0;left:0;right:0;height:3em;display:flex;justify-content:space-between;align-items:center;padding:0 1.9em;font-size:.82em;font-weight:700;z-index:4}
+.sb i{font-style:normal;letter-spacing:.1em}
+.tb{display:flex;align-items:center;justify-content:space-between;margin-bottom:.8em}
+.tb b{display:flex;align-items:center;gap:.45em;font-size:1.2em;letter-spacing:-.03em}
+.tb b svg{width:1.6em;height:1.6em;border-radius:.45em}
+.tb .lg{font-size:.72em;font-weight:700;background:var(--surface);padding:.4em .7em;border-radius:999px;color:var(--deep)}
+.card{border-radius:1.5em;padding:1em 1.05em;position:relative}
+.mint{background:var(--mint)}.sky{background:var(--sky)}.peach{background:var(--peach)}.cream{background:var(--cream)}.lilac{background:var(--lilac)}.grey{background:var(--surface)}
+.k{font-weight:600;color:var(--deep);font-size:.9em}
+.big{font-weight:700;letter-spacing:-.045em;line-height:1.02;font-variant-numeric:tabular-nums}
+.mut{color:var(--muted)}
+.hero-card .big{font-size:2.35em;margin:.18em 0 .12em}
+.hero-card .pur{position:absolute;right:.6em;top:.6em;width:4.6em;animation:floaty 4.2s ease-in-out infinite}
+@keyframes floaty{50%{transform:translateY(-5px) rotate(-3deg)}}
+.segs{display:flex;gap:.25em;margin:.8em 0 .45em}
+.segs i{flex:1;height:1.25em;border-radius:.4em;background:rgba(255,255,255,.7);transition:background .5s}
+.segs i.on{background:var(--brand)}
+.segs.over i.on{background:var(--danger)}
+.row2{display:flex;justify-content:space-between;font-size:.74em;font-weight:600;color:var(--deep)}
+.pill{display:inline-flex;align-items:center;gap:.4em;margin-top:.7em;background:rgba(255,255,255,.75);border-radius:999px;padding:.32em .7em;font-size:.72em;font-weight:700;color:var(--deep)}
+.pill::before{content:"";width:.55em;height:.55em;border-radius:50%;background:var(--brand);box-shadow:0 0 0 0 rgba(46,158,91,.6);animation:ping 1.8s infinite}
+@keyframes ping{70%{box-shadow:0 0 0 .5em rgba(46,158,91,0)}100%{box-shadow:0 0 0 0 rgba(46,158,91,0)}}
+.banner{display:flex;align-items:center;gap:.6em;margin-top:.55em;padding:.55em .8em;border-radius:1em;font-weight:700;font-size:.84em;color:var(--deep)}
+.banner img{width:1.7em}
+.banner span{flex:1}
+.banner em{font-style:normal;background:var(--deep);color:#fff;padding:.3em .75em;border-radius:999px;font-size:.85em}
+.tiles{display:grid;grid-template-columns:1fr 1fr;gap:.55em;margin-top:.55em}
+.tiles .card{padding:.8em .85em;min-height:7.2em}
+.tiles .big{font-size:1.3em;margin-top:.3em}
+.tiles small{font-size:.7em;color:var(--muted);display:block}
+.tiles svg{width:100%;height:2em;margin-top:.3em}
+.tiles img{position:absolute;right:.5em;bottom:.45em;width:2.6em}
+.th{display:flex;justify-content:space-between;align-items:center;font-size:.8em}
+.th u{text-decoration:none;width:1.6em;height:1.6em;border-radius:50%;background:rgba(255,255,255,.7);display:grid;place-items:center;font-size:.8em}
+.sh{display:flex;justify-content:space-between;align-items:baseline;margin:1em 0 .35em;font-weight:700;font-size:.95em}
+.sh a{font-size:.75em;color:var(--brand)}
+.list{position:relative}
+.tx{display:flex;align-items:center;gap:.65em;padding:.48em .4em;border-radius:1em;transition:background 1.2s}
+.tx .ic{width:2.45em;height:2.45em;border-radius:.85em;display:grid;place-items:center;flex:none}
+.tx .ic img{width:1.65em}
+.tx div{flex:1;min-width:0}
+.tx b{display:block;font-size:.92em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tx small{font-size:.74em;color:var(--muted)}
+.tx strong{font-size:.92em;font-weight:700;font-variant-numeric:tabular-nums;white-space:nowrap}
+.tx strong.in{color:var(--inflow)}
+.tx.new{background:var(--cream);animation:txin .7s var(--ease)}
+@keyframes txin{from{opacity:0;transform:translateY(-14px) scale(.96)}}
+.nav{position:absolute;left:.9em;right:.9em;bottom:1.1em;height:3.6em;background:#fff;border-radius:999px;box-shadow:0 8px 26px -8px rgba(17,26,21,.3),0 0 0 1px var(--line);display:flex;align-items:center;justify-content:space-around;padding:0 .4em;font-size:.68em;font-weight:700;color:var(--muted);z-index:3}
+.nav span{display:flex;align-items:center;gap:.35em;padding:.65em .8em;border-radius:999px}
+.nav span.on{background:var(--deep);color:#fff}
+.nav i{font-style:normal;font-size:1.25em}
+.fab{position:absolute;right:1.1em;bottom:5.3em;width:3.2em;height:3.2em;border-radius:1.1em;background:var(--deep);color:#fff;display:grid;place-items:center;font-size:1.3em;box-shadow:0 10px 20px -8px rgba(20,56,43,.7);z-index:3}
+/* incoming notification */
+.notif{position:absolute;left:.7em;right:.7em;top:3.1em;z-index:6;background:rgba(250,250,248,.96);backdrop-filter:blur(8px);border-radius:1.3em;padding:.7em .8em;display:flex;gap:.6em;box-shadow:0 14px 34px -10px rgba(17,26,21,.45);transform:translateY(-140%);opacity:0;transition:transform .7s var(--ease),opacity .5s}
+.notif.show{transform:none;opacity:1}
+.notif.fly{transform:translateY(250%) scale(.6);opacity:0;transition:transform .8s cubic-bezier(.6,0,.4,1),opacity .8s}
+.notif .ni{width:2.3em;height:2.3em;border-radius:.7em;display:grid;place-items:center;flex:none}
+.notif .ni img{width:1.5em}
+.notif b{font-size:.78em;display:flex;justify-content:space-between;color:var(--muted)}
+.notif p{font-size:.84em;font-weight:600;line-height:1.3;margin-top:.15em}
+
+/* review screen */
+.rv-title{font-size:1.35em;font-weight:700;letter-spacing:-.035em;line-height:1.12;margin:.2em 0 .8em}
+.rcard{border:1px solid var(--line);border-radius:1.4em;padding:1em;margin-bottom:.7em;background:#fff}
+.rcard .src{display:flex;align-items:center;gap:.55em;font-size:.78em;color:var(--muted);font-weight:600}
+.rcard .src .ic{width:2.1em;height:2.1em;border-radius:.7em;display:grid;place-items:center}
+.rcard .src img{width:1.4em}
+.rcard .big{font-size:2em;margin:.45em 0 .1em}
+.rcard .mer{font-weight:700;font-size:.92em}
+.chips{display:flex;gap:.35em;flex-wrap:wrap;margin:.7em 0}
+.chips span{font-size:.72em;font-weight:700;padding:.4em .75em;border-radius:999px;background:var(--surface)}
+.chips span.on{background:var(--mint);color:var(--deep)}
+.acts{display:flex;gap:.45em}
+.acts span{flex:1;text-align:center;font-weight:700;font-size:.84em;padding:.75em;border-radius:999px;background:var(--surface)}
+.acts span.ok{background:var(--deep);color:#fff}
+.rcard.dim{opacity:.55;transform:scale(.97);transform-origin:top}
+.allbtn{position:absolute;left:1.1em;right:1.1em;bottom:1.3em;text-align:center;background:var(--deep);color:#fff;font-weight:700;font-size:.88em;padding:.95em;border-radius:999px;z-index:3}
+/* insights */
+.donut-wrap{display:flex;align-items:center;gap:1em;margin:.8em 0 .4em}
+.donut{width:7em;height:7em;border-radius:50%;background:conic-gradient(var(--brand) 0 34%,var(--sky-d) 0 56%,#E9A23B 0 74%,#E46F92 0 88%,var(--faint) 0);position:relative;flex:none}
+.donut::after{content:"";position:absolute;inset:1.1em;background:#fff;border-radius:50%}
+.legend{font-size:.74em;display:flex;flex-direction:column;gap:.35em;flex:1}
+.legend span{display:flex;align-items:center;gap:.45em;font-weight:600}
+.legend span i{width:.7em;height:.7em;border-radius:.25em}
+.legend span em{margin-left:auto;font-style:normal;color:var(--muted)}
+.ovl{font-size:.68em;font-weight:600;letter-spacing:.09em;color:var(--muted);margin-top:1em}
+.bars{display:flex;align-items:flex-end;gap:.4em;height:6.5em;margin-top:.6em}
+.bars i{flex:1;border-radius:.45em .45em .2em .2em;background:#9DBCF2;position:relative}
+.bars i.hi{background:var(--sky-d)}
+.bars i::after{content:attr(data-d);position:absolute;bottom:-1.5em;left:0;right:0;text-align:center;font-size:.62em;font-style:normal;color:var(--muted);font-weight:600}
+/* editor */
+.ed-amt{text-align:center;margin:1em 0 .2em}
+.ed-amt small{display:block;font-size:.78em;color:var(--muted);font-weight:600}
+.ed-amt .big{font-size:2.8em}
+.paste{display:flex;align-items:center;justify-content:center;gap:.45em;margin:.7em auto 1em;background:var(--mint);color:var(--deep);font-weight:700;font-size:.82em;padding:.6em 1.1em;border-radius:999px;width:max-content}
+.field{background:var(--surface);border-radius:1em;padding:.7em .9em;margin-bottom:.5em}
+.field small{display:block;font-size:.68em;color:var(--muted);font-weight:600}
+.field b{font-size:.92em}
+.typing::after{content:"|";animation:blink 1s steps(1) infinite;color:var(--brand);font-weight:400}
+@keyframes blink{50%{opacity:0}}
+.hl{animation:hl 1.4s var(--ease)}
+@keyframes hl{0%{background:var(--mint-s)}100%{background:var(--surface)}}
+
+/* ---------- hero ---------- */
+.hero{padding:clamp(40px,6vw,80px) 0 clamp(70px,8vw,110px);overflow:hidden;background:radial-gradient(60% 55% at 85% 30%,rgba(155,219,134,.35),transparent 70%),radial-gradient(40% 40% at 10% 90%,rgba(215,230,251,.6),transparent 70%)}
+.hero-grid{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:40px;align-items:center}
+.app-id{display:flex;align-items:center;gap:14px;margin-bottom:26px}
+.app-id svg{width:60px;height:60px;border-radius:16px;box-shadow:0 12px 26px -10px rgba(46,158,91,.7)}
+.app-id b{display:block;font-size:20px;letter-spacing:-.02em}
+.app-id small{font-size:13px;color:var(--muted)}
+.hero h1{font-size:clamp(46px,7.6vw,104px);font-weight:800;letter-spacing:-.055em;line-height:.95;margin-bottom:24px}
+.hero h1 .serif{color:var(--brand);font-weight:400;letter-spacing:-.03em;display:inline-block}
+.hero .lead{color:#4C544E}
+.ctas{display:flex;flex-wrap:wrap;gap:12px;margin-top:30px}
+.badges{display:flex;flex-wrap:wrap;gap:8px;margin-top:28px}
+.badges span{display:inline-flex;align-items:center;gap:7px;font-size:13px;font-weight:600;padding:8px 13px;border-radius:999px;background:#fff;border:1px solid var(--line)}
+.badges img{width:18px}
+.hero-ph{position:relative;display:flex;justify-content:center;perspective:1200px}
+.hero-ph .phone{--w:min(330px,78vw);transform-style:preserve-3d;transition:transform .6s var(--ease)}
+.float{position:absolute;width:86px;filter:drop-shadow(0 18px 20px rgba(17,26,21,.18));animation:floaty 5s ease-in-out infinite;z-index:2}
+.float.f1{left:2%;top:12%;animation-delay:-1s}
+.float.f2{right:0;top:42%;width:72px;animation-delay:-2.5s}
+.float.f3{left:8%;bottom:8%;width:64px;animation-delay:-3.6s}
+.stat-chip{position:absolute;z-index:3;background:#fff;border-radius:18px;padding:12px 16px;box-shadow:0 20px 40px -18px rgba(17,26,21,.4);font-size:13px;font-weight:600;display:flex;align-items:center;gap:10px}
+.stat-chip b{display:block;font-size:20px;letter-spacing:-.03em}
+.stat-chip img{width:34px}
+.stat-chip.c1{right:-2%;top:10%}
+.stat-chip.c2{left:-4%;bottom:22%}
+@media (max-width:960px){.hero-grid{grid-template-columns:1fr}.hero-ph{margin-top:20px}.stat-chip.c1{right:0}.stat-chip.c2{left:0}}
+@media (max-width:520px){.float{display:none}.stat-chip{display:none}}
+
+/* sources marquee */
+.src-band{border-block:1px solid var(--line);overflow:hidden;padding:20px 0;background:#fff}
+.src-track{display:flex;width:max-content;animation:mq 30s linear infinite}
+.src-track span{display:flex;align-items:center;gap:12px;font-size:clamp(20px,2.4vw,30px);font-weight:700;letter-spacing:-.03em;padding-right:44px;white-space:nowrap}
+.src-track span em{font-style:normal;color:var(--mint-s)}
+.src-track img{width:34px}
+@keyframes mq{to{transform:translateX(-50%)}}
+
+/* steps */
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;counter-reset:s}
+.step{border-radius:28px;padding:30px;position:relative;overflow:hidden;min-height:300px;display:flex;flex-direction:column;transition:transform .5s var(--ease)}
+.step:hover{transform:translateY(-6px) rotate(-.5deg)}
+.step .n{font-size:13px;font-weight:800;letter-spacing:.1em;color:var(--deep);opacity:.6}
+.step img{width:96px;margin:22px 0 auto;animation:floaty 5s ease-in-out infinite}
+.step:nth-child(2) img{animation-delay:-1.6s}.step:nth-child(3) img{animation-delay:-3.2s}
+.step h3{font-size:26px;font-weight:800;margin-top:24px}
+.step p{color:#4C544E;margin-top:8px;font-size:15px}
+.step .arrow{position:absolute;right:24px;top:26px;width:38px;height:38px;border-radius:50%;background:rgba(255,255,255,.7);display:grid;place-items:center;font-weight:800;color:var(--deep)}
+@media (max-width:860px){.steps{grid-template-columns:1fr}.step{min-height:0}}
+
+/* gallery */
+.gallery{display:flex;gap:28px;overflow-x:auto;scroll-snap-type:x mandatory;padding:20px var(--gut) 40px max(var(--gut),calc((100vw - var(--max))/2 + var(--gut)));scroll-padding-left:max(var(--gut),calc((100vw - var(--max))/2 + var(--gut)));scrollbar-width:none;cursor:grab}
+.gallery::-webkit-scrollbar{display:none}
+.gallery.drag{cursor:grabbing;scroll-snap-type:none}
+.gal-item{scroll-snap-align:start;display:flex;flex-direction:column;align-items:center;gap:18px;flex:none}
+.gal-item .phone{--w:270px;transition:transform .6s var(--ease)}
+.gal-item:hover .phone{transform:translateY(-10px) rotate(-1.5deg)}
+.gal-item figcaption{text-align:center;max-width:270px}
+.gal-item figcaption b{display:block;font-size:17px;letter-spacing:-.02em}
+.gal-item figcaption span{font-size:14px;color:var(--muted)}
+.gal-hint{display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap}
+.gal-nav{display:flex;gap:8px}
+.gal-nav button{width:50px;height:50px;border-radius:50%;border:1.5px solid var(--line);background:#fff;font-size:18px;cursor:pointer;transition:background .25s,border-color .25s}
+.gal-nav button:hover{background:var(--mint);border-color:var(--mint-s)}
+
+/* budget */
+.budget{background:var(--surface)}
+.bud-grid{display:grid;grid-template-columns:1fr 1fr;gap:clamp(40px,6vw,90px);align-items:center}
+.bud-card{background:var(--mint);border-radius:34px;padding:clamp(24px,3.4vw,40px);position:relative;box-shadow:0 40px 80px -40px rgba(20,56,43,.45);font-size:clamp(15px,1.5vw,18px)}
+.bud-card .k{font-size:1em}
+.bud-card .big{font-size:clamp(52px,6.4vw,84px);margin:.12em 0 .1em;transition:color .3s}
+.bud-card .pur{position:absolute;right:26px;top:22px;width:clamp(80px,9vw,120px);animation:floaty 4.5s ease-in-out infinite}
+.bud-card .segs i{height:30px;border-radius:9px}
+.bud-card .row2{font-size:.85em}
+.slider{margin-top:30px;background:rgba(255,255,255,.7);border-radius:20px;padding:18px 20px}
+.slider label{display:flex;justify-content:space-between;font-weight:700;color:var(--deep);font-size:.9em}
+.slider output{font-variant-numeric:tabular-nums}
+input[type=range]{width:100%;margin-top:14px;-webkit-appearance:none;appearance:none;height:8px;border-radius:9px;background:linear-gradient(var(--brand),var(--brand)) 0/var(--p,50%) 100% no-repeat,#fff;outline:none}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:28px;height:28px;border-radius:50%;background:var(--deep);border:4px solid #fff;box-shadow:0 4px 12px rgba(20,56,43,.4);cursor:pointer}
+input[type=range]::-moz-range-thumb{width:22px;height:22px;border-radius:50%;background:var(--deep);border:4px solid #fff;cursor:pointer}
+.bud-list{list-style:none;margin-top:28px;display:flex;flex-direction:column;gap:14px}
+.bud-list li{display:flex;gap:14px;align-items:flex-start;font-size:16px}
+.bud-list img{width:40px;flex:none}
+.bud-list b{display:block}
+.bud-list span{color:var(--muted);font-size:15px}
+@media (max-width:900px){.bud-grid{grid-template-columns:1fr}}
+
+/* privacy */
+.priv{background:var(--deep);color:#fff;overflow:hidden}
+.priv::before{content:"";position:absolute;width:700px;height:700px;border-radius:50%;right:-250px;top:-250px;background:radial-gradient(circle,rgba(155,219,134,.25),transparent 65%)}
+.priv h2 .serif{color:var(--mint-s)}
+.priv .lead{color:#B9CBC1}
+.priv .eyebrow{color:var(--mint-s)}
+.priv .eyebrow::before{background:var(--mint-s);box-shadow:0 0 0 4px rgba(155,219,134,.2)}
+.pgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;position:relative}
+.pcard{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.1);border-radius:26px;padding:26px;transition:background .3s,transform .5s var(--ease)}
+.pcard:hover{background:rgba(255,255,255,.1);transform:translateY(-6px)}
+.pcard img{width:64px;margin-bottom:20px}
+.pcard h3{font-size:20px;font-weight:700;letter-spacing:-.02em}
+.pcard p{color:#B9CBC1;font-size:15px;margin-top:8px}
+.priv-foot{margin-top:40px;display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap;position:relative}
+.priv-foot p{color:#B9CBC1;max-width:620px}
+.mask{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;background:rgba(255,255,255,.08);padding:2px 8px;border-radius:6px;color:#fff;font-size:.92em}
+@media (max-width:960px){.pgrid{grid-template-columns:1fr 1fr}}
+@media (max-width:540px){.pgrid{grid-template-columns:1fr}}
+
+/* iphone */
+.ios-grid{display:grid;grid-template-columns:auto 1fr;gap:clamp(40px,7vw,100px);align-items:center}
+.ios-grid .phone{--w:290px}
+.ios-steps{list-style:none;counter-reset:i;margin-top:30px;display:flex;flex-direction:column;gap:14px}
+.ios-steps li{counter-increment:i;display:flex;gap:16px;align-items:center;background:var(--surface);border-radius:20px;padding:16px 18px;font-weight:600}
+.ios-steps li::before{content:counter(i);width:34px;height:34px;flex:none;border-radius:50%;background:var(--deep);color:#fff;display:grid;place-items:center;font-weight:800;font-size:14px}
+@media (max-width:860px){.ios-grid{grid-template-columns:1fr;justify-items:center}.ios-grid>div{width:100%}}
+
+/* faq */
+.faq-grid{display:grid;grid-template-columns:.8fr 1.2fr;gap:clamp(30px,6vw,90px)}
+details{border-top:1px solid var(--line)}
+details:last-child{border-bottom:1px solid var(--line)}
+summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;gap:20px;padding:22px 0;font-size:18px;font-weight:700;letter-spacing:-.01em}
+summary::-webkit-details-marker{display:none}
+summary i{flex:none;width:30px;height:30px;border-radius:50%;background:var(--surface);display:grid;place-items:center;font-style:normal;transition:transform .4s var(--ease),background .3s}
+details[open] summary i{transform:rotate(45deg);background:var(--mint)}
+details p{color:var(--muted);padding:0 46px 22px 0}
+@media (max-width:860px){.faq-grid{grid-template-columns:1fr}}
+
+/* cta */
+.cta{padding:0 0 clamp(80px,10vw,130px)}
+.cta-box{background:var(--mint);border-radius:clamp(28px,4vw,48px);padding:clamp(36px,6vw,80px);display:grid;grid-template-columns:1fr auto;gap:40px;align-items:center;position:relative;overflow:hidden}
+.cta-box h2{font-size:clamp(34px,5vw,64px)}
+.cta-box h2 .serif{color:var(--deep)}
+.cta-box p{color:var(--deep);margin-top:14px;max-width:520px}
+.stores{display:flex;flex-direction:column;gap:12px}
+.store{display:flex;align-items:center;gap:14px;background:var(--deep);color:#fff;border-radius:18px;padding:14px 22px 14px 18px;min-width:240px}
+.store svg{width:28px;height:28px;flex:none}
+.store small{display:block;font-size:11px;opacity:.7;letter-spacing:.06em;text-transform:uppercase}
+.store b{font-size:18px;letter-spacing:-.02em}
+.cta-box .party{position:absolute;right:30%;top:-10px;width:110px;opacity:.9;animation:floaty 5s ease-in-out infinite}
+@media (max-width:860px){.cta-box{grid-template-columns:1fr}.cta-box .party{display:none}}
+
+footer{border-top:1px solid var(--line);padding:30px 0 40px;font-size:14px;color:var(--muted)}
+footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;align-items:center}
+footer nav{display:flex;gap:18px;flex-wrap:wrap}
+footer a:hover{color:var(--ink)}
+
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important}
+  .js .rv{opacity:1;transform:none}
+  html{scroll-behavior:auto}
+}
+</style>
+<script>document.documentElement.classList.add('js')</script>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="appicon" viewBox="0 0 108 108">
+    <rect width="108" height="108" fill="#2E9E5B"/>
+    <path fill="#23804A" d="M35,35.5 35.2,33.95 35.8,32.5 36.76,31.26 38,30.3 39.45,29.7 41,29.5 67,29.5 68.55,29.7 70,30.3 71.24,31.26 72.2,32.5 72.8,33.95 73,35.5 73,76.3 69.83,79.5 66.67,76.3 63.5,79.5 60.33,76.3 57.17,79.5 54,76.3 50.83,79.5 47.67,76.3 44.5,79.5 41.33,76.3 38.17,79.5 35,76.3Z"/>
+    <path fill="#FFFFFF" d="M35,33 35.2,31.45 35.8,30 36.76,28.76 38,27.8 39.45,27.2 41,27 67,27 68.55,27.2 70,27.8 71.24,28.76 72.2,30 72.8,31.45 73,33 73,73.8 69.83,77 66.67,73.8 63.5,77 60.33,73.8 57.17,77 54,73.8 50.83,77 47.67,73.8 44.5,77 41.33,73.8 38.17,77 35,73.8Z"/>
+    <path fill="#CDEBC0" d="M41,35 67,35 67,38.5 41,38.5Z"/><path fill="#CDEBC0" d="M41,42.5 58,42.5 58,46 41,46Z"/>
+    <path fill="#14382B" d="M40,52 43.4,52 43.4,66 40,66Z"/><path fill="#14382B" d="M40,52 49.5,52 49.5,55.4 40,55.4Z"/><path fill="#14382B" d="M46.6,52 50,52 50,59.8 46.6,59.8Z"/><path fill="#14382B" d="M40,56.6 50,56.6 50,60 40,60Z"/><path fill="#14382B" d="M44,60 47.8,60 51.4,66 47.6,66Z"/><path fill="#14382B" d="M54,52 57.4,52 57.4,66 54,66Z"/><path fill="#14382B" d="M64.6,52 68,52 68,66 64.6,66Z"/><path fill="#14382B" d="M54,52 57.6,52 61,58.2 64.4,52 68,52 62.8,61.4 59.2,61.4Z"/>
+  </symbol>
+</svg>
+
+<header class="hdr" id="hdr">
+  <div class="wrap">
+    <a href="/" class="brand" aria-label="Rungkai Kusut, laman utama">
+      <svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8" fill="#13203B"/><path d="M5 25 C 10 9, 17 29, 12 18 C 8 10, 21 8, 18 18 L 27 7" fill="none" stroke="#F2B544" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      <span>AutoCatat<small>oleh Rungkai Kusut</small></span>
+    </a>
+    <nav aria-label="Halaman">
+      <a href="#cara">Cara ia berfungsi</a>
+      <a href="#skrin">Skrin</a>
+      <a href="#bajet">Bajet</a>
+      <a href="#privasi">Privasi</a>
+      <a href="#iphone">iPhone</a>
+      <a href="#soalan">Soalan</a>
+    </nav>
+    <a class="btn btn-deep" href="#muat-turun">Dapatkan AutoCatat</a>
+  </div>
+</header>
+
+<main>
+
+<!-- ============ HERO ============ -->
+<section class="hero">
+  <div class="wrap hero-grid">
+    <div>
+      <div class="app-id rv">
+        <svg aria-hidden="true"><use href="#appicon"/></svg>
+        <div><b>AutoCatat</b><small>Percuma · Android &amp; iPhone · Bahasa Melayu &amp; English</small></div>
+      </div>
+      <h1 class="rv d1">Belanja anda,<br><span class="serif">tercatat sendiri.</span></h1>
+      <p class="lead rv d2">Bayar dengan TNG eWallet, MAE, CIMB OCTO, Grab atau Shopee, dan AutoCatat terus merekodnya daripada notifikasi pembayaran. Anda cuma tekan <b>Sahkan</b>. Semua data kekal dalam telefon anda.
+        <span class="en">Your spending, logged automatically from payment alerts. Nothing leaves your phone.</span></p>
+      <div class="ctas rv d3">
+        <a class="btn btn-deep" href="#muat-turun">Beritahu saya bila dilancarkan →</a>
+        <a class="btn btn-soft" href="#cara">Lihat cara ia berfungsi</a>
+      </div>
+      <div class="badges rv d3">
+        <span><img src="img/coin.webp" alt="">Percuma</span>
+        <span><img src="img/locked.webp" alt="">Tiada akaun</span>
+        <span><img src="img/shield.webp" alt="">Tiada iklan</span>
+        <span><img src="img/mobile_phone.webp" alt="">Tiada Internet (Android)</span>
+      </div>
+    </div>
+
+    <div class="hero-ph rv d2">
+      <img class="float f1" src="img/hot_beverage.webp" alt="">
+      <img class="float f2" src="img/money_bag.webp" alt="">
+      <img class="float f3" src="img/receipt.webp" alt="">
+      <div class="stat-chip c1"><img src="img/check_mark_button.webp" alt=""><div>Dicatat hari ini<b id="chipCount">2 transaksi</b></div></div>
+      <div class="stat-chip c2"><img src="img/purse.webp" alt=""><div>Boleh belanja<b id="chipAllow">RM48.20</b></div></div>
+
+      <div class="phone" id="heroPhone" role="img" aria-label="Skrin utama AutoCatat: notifikasi pembayaran masuk dan terus menjadi transaksi">
+        <div class="scr">
+          <div class="sb"><span>9:41</span><i>●●● ▮</i></div>
+          <div class="notif" id="notif">
+            <div class="ni sky" id="nIc"><img src="img/mobile_phone.webp" alt=""></div>
+            <div><b><span id="nSrc">TNG eWallet</span><span>sekarang</span></b><p id="nTxt">Anda telah membayar RM12.50 kepada KOPI SAYA</p></div>
+          </div>
+          <div class="scr-in">
+            <div class="tb"><b><svg><use href="#appicon"/></svg>AutoCatat</b><span class="lg">BM · EN</span></div>
+            <div class="card mint hero-card">
+              <div class="k">Boleh belanja hari ini</div>
+              <div class="big" id="hAllow">RM48.20</div>
+              <div class="mut" style="font-size:.76em;color:var(--deep)" id="hLeft">Baki RM1,012.00 · 21 hari lagi</div>
+              <img class="pur" src="img/purse.webp" alt="">
+              <div class="segs" id="hSegs"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+              <div class="row2"><span id="hPct">54% digunakan</span><span id="hToday">Hari ini RM23.50</span></div>
+              <span class="pill">Sedang mendengar</span>
+            </div>
+            <div class="tiles">
+              <div class="card sky"><div class="th"><span class="k">7 hari</span><u>↗</u></div><div class="big">RM312.40</div><small>perbelanjaan</small>
+                <svg viewBox="0 0 100 30" preserveAspectRatio="none"><polyline fill="none" stroke="#2A5BC9" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" points="2,22 18,16 34,20 50,8 66,14 82,6 98,12"/></svg></div>
+              <div class="card peach"><div class="th"><span class="k">Bulan ini</span><u>↗</u></div><div class="big">RM3,200</div><small>wang masuk</small><img src="img/money_bag.webp" alt=""></div>
+            </div>
+            <div class="sh">Transaksi terkini <a>Lihat semua</a></div>
+            <div class="list" id="hList">
+              <div class="tx"><span class="ic cream"><img src="img/fork_and_knife_with_plate.webp" alt=""></span><div><b>Nasi Kandar Pelita</b><small>Makan · 1:12 ptg</small></div><strong>-RM11.00</strong></div>
+              <div class="tx"><span class="ic sky"><img src="img/fuel_pump.webp" alt=""></span><div><b>Petron</b><small>Minyak · 8:05 pg</small></div><strong>-RM12.50</strong></div>
+              <div class="tx"><span class="ic mint"><img src="img/money_bag.webp" alt=""></span><div><b>Gaji Disember</b><small>Masuk · Semalam</small></div><strong class="in">+RM3,200.00</strong></div>
+              <div class="tx"><span class="ic peach"><img src="img/shopping_bags.webp" alt=""></span><div><b>Shopee</b><small>Belanja · Semalam</small></div><strong>-RM39.90</strong></div>
+            </div>
+          </div>
+          <span class="fab">+</span>
+          <div class="nav"><span class="on"><i>⌂</i>Utama</span><span><i>◔</i>Corak</span><span><i>≡</i>Transaksi</span><span><i>⚙</i></span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="src-band" aria-label="Aplikasi pembayaran yang disokong">
+  <div class="src-track">
+    <span><img src="img/mobile_phone.webp" alt="">TNG eWallet <em>✦</em> <img src="img/bank.webp" alt="">MAE <em>✦</em> <img src="img/bank.webp" alt="">Maybank2u <em>✦</em> <img src="img/credit_card.webp" alt="">CIMB OCTO <em>✦</em> <img src="img/automobile.webp" alt="">Grab <em>✦</em> <img src="img/shopping_bags.webp" alt="">Shopee <em>✦</em></span>
+    <span aria-hidden="true"><img src="img/mobile_phone.webp" alt="">TNG eWallet <em>✦</em> <img src="img/bank.webp" alt="">MAE <em>✦</em> <img src="img/bank.webp" alt="">Maybank2u <em>✦</em> <img src="img/credit_card.webp" alt="">CIMB OCTO <em>✦</em> <img src="img/automobile.webp" alt="">Grab <em>✦</em> <img src="img/shopping_bags.webp" alt="">Shopee <em>✦</em></span>
+  </div>
+</div>
+
+<!-- ============ HOW ============ -->
+<section class="sec" id="cara">
+  <div class="wrap">
+    <div class="head">
+      <div><span class="eyebrow rv">Cara ia berfungsi</span><h2 class="rv d1">Tiga langkah.<br><span class="serif">Sifar taip.</span></h2></div>
+      <p class="lead rv d2">Tak perlu buka buku nota atau spreadsheet setiap kali bayar. AutoCatat bekerja di belakang tabir, dalam telefon anda sendiri.<span class="en">No typing, no spreadsheets. It works quietly, on your phone.</span></p>
+    </div>
+    <div class="steps">
+      <article class="step sky rv"><span class="n">01</span><span class="arrow">→</span><img src="img/credit_card.webp" alt=""><h3>Bayar seperti biasa</h3><p>Imbas QR, bayar Grab atau checkout Shopee. Tiada apa yang berubah dalam cara anda berbelanja.</p></article>
+      <article class="step cream rv d1"><span class="n">02</span><span class="arrow">→</span><img src="img/bell.webp" alt=""><h3>Notifikasi dibaca</h3><p>AutoCatat membaca notifikasi pembayaran, hanya daripada aplikasi yang anda pilih, dan meneka jumlah, kedai serta kategori.</p></article>
+      <article class="step mint rv d2"><span class="n">03</span><span class="arrow">✓</span><img src="img/check_mark_button.webp" alt=""><h3>Sahkan sekali ketuk</h3><p>Semak dan tekan <b>Sahkan</b>, atau <b>Abai</b> jika bukan perbelanjaan. Bajet anda dikemas kini serta-merta.</p></article>
+    </div>
+  </div>
+</section>
+
+<!-- ============ SCREENS ============ -->
+<section class="sec" id="skrin" style="padding-top:0">
+  <div class="wrap">
+    <div class="head" style="margin-bottom:20px">
+      <div><span class="eyebrow rv">Lihat di dalam</span><h2 class="rv d1">Ringkas, lembut,<br><span class="serif">dan jelas.</span></h2></div>
+      <div class="gal-hint rv d2"><p class="lead" style="max-width:380px">Seret untuk lihat setiap skrin.<span class="en">Drag to explore each screen.</span></p>
+        <div class="gal-nav"><button type="button" id="galPrev" aria-label="Skrin sebelum">←</button><button type="button" id="galNext" aria-label="Skrin seterusnya">→</button></div></div>
+    </div>
+  </div>
+  <div class="gallery" id="gallery">
+    <!-- review -->
+    <figure class="gal-item">
+      <div class="phone"><div class="scr"><div class="sb"><span>9:41</span><i>●●● ▮</i></div><div class="scr-in">
+        <div class="tb"><b style="font-size:.95em">← Untuk disemak</b><span class="lg">3</span></div>
+        <div class="rv-title">Sahkan transaksi daripada notifikasi</div>
+        <div class="rcard">
+          <div class="src"><span class="ic sky"><img src="img/mobile_phone.webp" alt=""></span>TNG eWallet · 2 min lalu</div>
+          <div class="big">RM12.50</div><div class="mer">KOPI SAYA</div>
+          <div class="chips"><span class="on">Makan</span><span>Belanja</span><span>Pindahan</span><span>Lain-lain</span></div>
+          <div class="acts"><span>Abai</span><span class="ok">Sahkan</span></div>
+        </div>
+        <div class="rcard dim">
+          <div class="src"><span class="ic mint"><img src="img/automobile.webp" alt=""></span>Grab · 25 min lalu</div>
+          <div class="big">RM18.00</div><div class="mer">GrabCar · Bangsar</div>
+        </div>
+      </div><span class="allbtn">Sahkan semua (3)</span></div></div>
+      <figcaption><b>Semak &amp; sahkan</b><span>Setiap notifikasi menjadi kad untuk disahkan atau diabaikan.</span></figcaption>
+    </figure>
+    <!-- insights -->
+    <figure class="gal-item">
+      <div class="phone"><div class="scr"><div class="sb"><span>9:41</span><i>●●● ▮</i></div><div class="scr-in">
+        <div class="tb"><b>Corak</b><span class="lg">Dis 2026</span></div>
+        <div class="card grey">
+          <div class="ovl" style="margin-top:0">BULAN INI</div>
+          <div class="k" style="margin-top:.3em">Perbelanjaan</div>
+          <div class="big" style="font-size:2em;margin-top:.15em">RM1,188.40</div>
+          <div class="donut-wrap"><div class="donut"></div>
+            <div class="legend"><span><i style="background:var(--brand)"></i>Makan<em>34%</em></span><span><i style="background:var(--sky-d)"></i>Belanja<em>22%</em></span><span><i style="background:#E9A23B"></i>Minyak<em>18%</em></span><span><i style="background:#E46F92"></i>Bil<em>14%</em></span><span><i style="background:var(--faint)"></i>Lain-lain<em>12%</em></span></div></div>
+        </div>
+        <div class="card sky" style="margin-top:.6em;padding-bottom:1.9em">
+          <div class="ovl" style="margin-top:0;color:var(--deep)">RENTAK HARIAN</div>
+          <div class="bars"><i style="height:45%" data-d="Is"></i><i style="height:62%" data-d="Se"></i><i style="height:38%" data-d="Ra"></i><i style="height:70%" data-d="Kh"></i><i class="hi" style="height:96%" data-d="Ju"></i><i style="height:80%" data-d="Sa"></i><i style="height:52%" data-d="Ah"></i></div>
+        </div>
+      </div><div class="nav"><span><i>⌂</i></span><span class="on"><i>◔</i>Corak</span><span><i>≡</i></span><span><i>⚙</i></span></div></div></div>
+      <figcaption><b>Corak perbelanjaan</b><span>Ke mana duit pergi, ikut kategori dan hari.</span></figcaption>
+    </figure>
+    <!-- transactions -->
+    <figure class="gal-item">
+      <div class="phone"><div class="scr"><div class="sb"><span>9:41</span><i>●●● ▮</i></div><div class="scr-in">
+        <div class="tb"><b>Transaksi</b><span class="lg">Disember</span></div>
+        <div class="chips" style="margin-top:0"><span class="on">Semua</span><span>Belanja</span><span>Masuk</span><span>Pindahan</span></div>
+        <div class="sh" style="margin-top:.4em">Hari ini <span class="mut" style="font-size:.75em">-RM23.50</span></div>
+        <div class="tx"><span class="ic cream"><img src="img/hot_beverage.webp" alt=""></span><div><b>Kopi Saya</b><small>Makan · 8:42 pg</small></div><strong>-RM12.50</strong></div>
+        <div class="tx"><span class="ic cream"><img src="img/fork_and_knife_with_plate.webp" alt=""></span><div><b>Nasi Kandar Pelita</b><small>Makan · 1:12 ptg</small></div><strong>-RM11.00</strong></div>
+        <div class="sh">Semalam <span class="mut" style="font-size:.75em">+RM3,160.10</span></div>
+        <div class="tx"><span class="ic mint"><img src="img/money_bag.webp" alt=""></span><div><b>Gaji Disember</b><small>Masuk</small></div><strong class="in">+RM3,200.00</strong></div>
+        <div class="tx"><span class="ic peach"><img src="img/shopping_bags.webp" alt=""></span><div><b>Shopee</b><small>Belanja</small></div><strong>-RM39.90</strong></div>
+        <div class="tx"><span class="ic lilac"><img src="img/house.webp" alt=""></span><div><b>TNB</b><small>Bil</small></div><strong>-RM86.30</strong></div>
+      </div><span class="fab">+</span><div class="nav"><span><i>⌂</i></span><span><i>◔</i></span><span class="on"><i>≡</i>Transaksi</span><span><i>⚙</i></span></div></div></div>
+      <figcaption><b>Semua transaksi</b><span>Dikumpul ikut hari, boleh tapis dan ubah bila-bila masa.</span></figcaption>
+    </figure>
+    <!-- sources -->
+    <figure class="gal-item">
+      <div class="phone"><div class="scr"><div class="sb"><span>9:41</span><i>●●● ▮</i></div><div class="scr-in">
+        <div class="tb"><b>Tetapan</b><span class="lg">BM · EN</span></div>
+        <div class="card mint" style="display:flex;gap:.7em;align-items:center"><img src="img/shield.webp" alt="" style="width:2.6em"><div><b style="font-size:.92em">Akses notifikasi: hidup</b><div style="font-size:.74em;color:var(--deep)">Data kekal dalam telefon ini.</div></div></div>
+        <div class="sh">Sumber pembayaran</div>
+        <div class="tx"><span class="ic sky"><img src="img/mobile_phone.webp" alt=""></span><div><b>TNG eWallet</b><small>12 notifikasi</small></div><strong style="color:var(--brand)">●</strong></div>
+        <div class="tx"><span class="ic cream"><img src="img/bank.webp" alt=""></span><div><b>MAE</b><small>8 notifikasi</small></div><strong style="color:var(--brand)">●</strong></div>
+        <div class="tx"><span class="ic peach"><img src="img/credit_card.webp" alt=""></span><div><b>CIMB OCTO</b><small>3 notifikasi</small></div><strong style="color:var(--brand)">●</strong></div>
+        <div class="tx"><span class="ic mint"><img src="img/automobile.webp" alt=""></span><div><b>Grab</b><small>5 notifikasi</small></div><strong style="color:var(--brand)">●</strong></div>
+        <div class="tx"><span class="ic peach"><img src="img/shopping_bags.webp" alt=""></span><div><b>Shopee</b><small>Dimatikan</small></div><strong style="color:var(--faint)">○</strong></div>
+      </div><div class="nav"><span><i>⌂</i></span><span><i>◔</i></span><span><i>≡</i></span><span class="on"><i>⚙</i>Tetapan</span></div></div></div>
+      <figcaption><b>Anda yang pilih</b><span>Hidupkan hanya aplikasi pembayaran yang anda mahu dibaca.</span></figcaption>
+    </figure>
+  </div>
+</section>
+
+<!-- ============ BUDGET ============ -->
+<section class="sec budget" id="bajet">
+  <div class="wrap bud-grid">
+    <div>
+      <span class="eyebrow rv">Bajet bulanan</span>
+      <h2 class="rv d1" style="margin-top:16px">Tahu berapa boleh<br><span class="serif">belanja hari ini.</span></h2>
+      <p class="lead rv d2" style="margin-top:18px">Tetapkan bajet sebulan. AutoCatat kira baki dan bahagikan dengan hari yang tinggal, jadi anda tahu had selamat setiap pagi.<span class="en">Set a monthly budget and see your safe-to-spend amount every day.</span></p>
+      <ul class="bud-list rv d3">
+        <li><img src="img/calendar.webp" alt=""><div><b>Had harian yang berubah ikut belanja</b><span>Jimat hari ini, esok boleh belanja lebih.</span></div></li>
+        <li><img src="img/bell.webp" alt=""><div><b>Amaran bila melebihi bajet</b><span>Kad bertukar merah supaya anda sedar lebih awal.</span></div></li>
+      </ul>
+    </div>
+    <div class="rv d2">
+      <div class="bud-card" id="budCard">
+        <img class="pur" src="img/purse.webp" alt="">
+        <div class="k" id="bLabel">Boleh belanja hari ini</div>
+        <div class="big" id="bAllow">RM43.30</div>
+        <div style="color:var(--deep);font-size:.9em" id="bLeft">Baki RM911.60 · 21 hari lagi</div>
+        <div class="segs" id="bSegs"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+        <div class="row2"><span id="bPct">57% digunakan</span><span>Dibelanja RM1,188.40</span></div>
+        <div class="slider">
+          <label for="bRange"><span>Bajet bulanan</span><output id="bOut">RM2,100</output></label>
+          <input type="range" id="bRange" min="800" max="4000" step="50" value="2100" aria-label="Bajet bulanan dalam ringgit">
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ PRIVACY ============ -->
+<section class="sec priv" id="privasi">
+  <div class="wrap">
+    <div class="head">
+      <div><span class="eyebrow rv">Privasi dahulu</span><h2 class="rv d1">Data anda tak pernah<br><span class="serif">keluar telefon.</span></h2></div>
+      <p class="lead rv d2">Tiada pelayan, tiada akaun, tiada pihak ketiga. Rekod kewangan anda kekal di tempat sepatutnya: dalam poket anda.<span class="en" style="color:#86A394">No servers, no accounts, no third parties.</span></p>
+    </div>
+    <div class="pgrid">
+      <div class="pcard rv"><img src="img/locked.webp" alt=""><h3>Tiada kebenaran Internet</h3><p>Versi Android langsung tidak boleh menyambung ke Internet. Tiada apa yang boleh dihantar keluar.</p></div>
+      <div class="pcard rv d1"><img src="img/shield.webp" alt=""><h3>Tiada akaun atau iklan</h3><p>Tiada daftar masuk, tiada analitik, tiada iklan. Buka dan terus guna.</p></div>
+      <div class="pcard rv d2"><img src="img/magnifying_glass_tilted_left.webp" alt=""><h3>Hanya apl yang anda pilih</h3><p>Tidak membaca SMS, mesej sembang, e-mel atau notifikasi aplikasi lain.</p></div>
+      <div class="pcard rv d3"><img src="img/mobile_phone.webp" alt=""><h3>Kongsi dengan selamat</h3><p>Bila anda tekan Kongsi, nombor akaun dan kad disamarkan: <span class="mask">•••• 4821</span></p></div>
+    </div>
+    <div class="priv-foot rv">
+      <p>Padam transaksi satu per satu, atau nyahpasang aplikasi untuk memadam semua rekod. Mematikan akses notifikasi menghentikan rakaman baharu.</p>
+      <a class="btn btn-mint" href="/autocatat/privacy/">Baca dasar privasi penuh →</a>
+    </div>
+  </div>
+</section>
+
+<!-- ============ IPHONE ============ -->
+<section class="sec" id="iphone">
+  <div class="wrap ios-grid">
+    <div class="rv">
+      <div class="phone" role="img" aria-label="Skrin tambah transaksi dengan butang Tampal">
+        <div class="scr"><div class="sb"><span>9:41</span><i>●●● ▮</i></div><div class="scr-in">
+          <div class="tb"><b style="font-size:1em">✕ Tambah transaksi</b></div>
+          <div class="chips" style="justify-content:center"><span class="on">Belanja</span><span>Masuk</span><span>Pindahan</span></div>
+          <div class="ed-amt"><small>Jumlah</small><div class="big" id="eAmt">RM0.00</div></div>
+          <div class="paste" id="ePaste">📋 Tampal</div>
+          <div class="field" id="fMer"><small>Kedai / penerima</small><b id="eMer">&nbsp;</b></div>
+          <div class="field"><small>Kategori</small><b id="eCat">Lain-lain</b></div>
+          <div class="field"><small>Tarikh</small><b>Hari ini, 9:41 pg</b></div>
+        </div><span class="allbtn">Simpan</span></div>
+      </div>
+    </div>
+    <div>
+      <span class="eyebrow rv">Guna iPhone?</span>
+      <h2 class="rv d1" style="margin-top:16px">Salin, tekan Tampal,<br><span class="serif">siap.</span></h2>
+      <p class="lead rv d2" style="margin-top:18px">iOS tidak membenarkan aplikasi membaca notifikasi aplikasi lain, jadi di iPhone anda tambah transaksi sendiri. Butang <b>Tampal</b> menjadikannya sepantas mungkin.<span class="en">On iPhone, copy a bank alert and tap Paste: amount and shop are filled in for you.</span></p>
+      <ol class="ios-steps rv d3">
+        <li><span>Salin teks notifikasi atau resit daripada aplikasi bank</span></li>
+        <li><span>Buka AutoCatat, tekan <b>+</b> kemudian <b>Tampal</b></span></li>
+        <li><span>Jumlah dan nama kedai diisi automatik. Tekan Simpan.</span></li>
+      </ol>
+    </div>
+  </div>
+</section>
+
+<!-- ============ FAQ ============ -->
+<section class="sec" id="soalan" style="padding-top:0">
+  <div class="wrap faq-grid">
+    <div><span class="eyebrow rv">Soalan lazim</span><h2 class="rv d1" style="margin-top:16px">Ada <span class="serif">soalan?</span></h2></div>
+    <div class="rv d1">
+      <details><summary>Adakah AutoCatat percuma?<i>+</i></summary><p>Ya, percuma. Tiada langganan, tiada iklan dan tiada pembelian dalam aplikasi.</p></details>
+      <details><summary>Bila saya boleh muat turun?<i>+</i></summary><p>AutoCatat sedang diuji di Google Play dan akan dilancarkan tidak lama lagi, diikuti App Store. Tinggalkan e-mel di bawah dan kami beritahu anda sebaik ia tersedia.</p></details>
+      <details><summary>Aplikasi bank dan e-dompet mana yang disokong?<i>+</i></summary><p>Buat masa ini: Touch 'n Go eWallet, MAE, Maybank2u, CIMB OCTO, Grab dan Shopee. Mod penemuan membantu kami menambah lebih banyak sumber.</p></details>
+      <details><summary>Adakah ia perlukan Internet?<i>+</i></summary><p>Tidak. Versi Android tidak mempunyai kebenaran Internet langsung, dan semua rekod disimpan dalam storan peribadi aplikasi pada telefon anda.</p></details>
+      <details><summary>Bagaimana jika notifikasi itu bukan perbelanjaan?<i>+</i></summary><p>Setiap notifikasi masuk ke senarai semakan dahulu. Tekan Abai dan ia tidak dikira. Anda juga boleh tukar kategori atau jenis (belanja, masuk, pindahan) sebelum mengesahkan.</p></details>
+    </div>
+  </div>
+</section>
+
+<!-- ============ CTA ============ -->
+<section class="cta" id="muat-turun">
+  <div class="wrap">
+    <div class="cta-box rv">
+      <img class="party" src="img/party_popper.webp" alt="">
+      <div>
+        <h2>Jadi antara yang<br><span class="serif">pertama mencuba.</span></h2>
+        <p>AutoCatat akan tiba di Google Play dan App Store tidak lama lagi. Hantar e-mel kepada kami dan kami akan beritahu anda pada hari pelancaran.</p>
+        <div class="ctas"><a class="btn btn-deep" href="mailto:hello@rungkaikusut.com?subject=AutoCatat%3A%20beritahu%20saya%20bila%20dilancarkan&amp;body=Hai%20Rungkai%20Kusut%2C%20sila%20beritahu%20saya%20bila%20AutoCatat%20tersedia.%20Saya%20guna%3A%20Android%20%2F%20iPhone">Beritahu saya →</a></div>
+      </div>
+      <div class="stores" aria-label="Status kedai aplikasi">
+        <div class="store"><svg viewBox="0 0 24 24" fill="none" stroke="#9BDB86" stroke-width="2" stroke-linejoin="round"><path d="M5 3.5v17l9-8.5-9-8.5Z"/><path d="M14 12l3.5-3.3L20 10.2a2 2 0 0 1 0 3.6l-2.5 1.5L14 12Z"/></svg><div><small>Akan datang</small><b>Google Play</b></div></div>
+        <div class="store"><svg viewBox="0 0 24 24" fill="none" stroke="#9BDB86" stroke-width="2" stroke-linecap="round"><rect x="6" y="2.5" width="12" height="19" rx="3"/><path d="M10.5 18.5h3"/></svg><div><small>Akan datang</small><b>App Store</b></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>© <span id="yr">2026</span> Rungkai Kusut · AutoCatat</span>
+    <nav aria-label="Pautan kaki"><a href="/">Rungkai Kusut</a><a href="/autocatat/privacy/">Dasar privasi</a><a href="mailto:hello@rungkaikusut.com">hello@rungkaikusut.com</a><a href="img/LICENSE-fluentui-emoji.txt">Ilustrasi: Fluent Emoji (MIT)</a></nav>
+  </div>
+</footer>
+
+<script>
+(() => {
+  const $ = s => document.querySelector(s);
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const rm = n => 'RM' + n.toLocaleString('en-MY', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+  $('#yr').textContent = new Date().getFullYear();
+
+  // header border
+  const hdr = $('#hdr');
+  addEventListener('scroll', () => hdr.classList.toggle('solid', scrollY > 10), { passive: true });
+
+  // reveal on scroll
+  const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { threshold: .12, rootMargin: '0px 0px -40px 0px' });
+  document.querySelectorAll('.rv').forEach(el => io.observe(el));
+
+  const paintSegs = (el, f, over) => { el.classList.toggle('over', !!over); [...el.children].forEach((s, i) => s.classList.toggle('on', i < Math.round(Math.min(f, 1) * 10))); };
+
+  /* ---------- hero: notification -> transaction loop ---------- */
+  const BUDGET = 2200, DAYS_LEFT = 21;
+  let spentMonth = 1188.4 - 23.5, spentToday = 23.5, count = 2;
+  const heroState = () => {
+    const spent = spentMonth + spentToday, remaining = BUDGET - spent, per = remaining / DAYS_LEFT;
+    $('#hAllow').textContent = rm(per);
+    $('#chipAllow').textContent = rm(per);
+    $('#hLeft').textContent = `Baki ${rm(remaining)} · ${DAYS_LEFT} hari lagi`;
+    $('#hPct').textContent = `${Math.round(spent / BUDGET * 100)}% digunakan`;
+    $('#hToday').textContent = `Hari ini ${rm(spentToday)}`;
+    $('#chipCount').textContent = `${count} transaksi`;
+    paintSegs($('#hSegs'), spent / BUDGET);
+  };
+  heroState();
+  const feed = [
+    { src: 'TNG eWallet', ic: 'mobile_phone', tone: 'sky', txt: 'Anda telah membayar RM12.50 kepada KOPI SAYA', mer: 'Kopi Saya', cat: 'Makan', art: 'hot_beverage', artTone: 'cream', amt: 12.5 },
+    { src: 'Grab', ic: 'automobile', tone: 'mint', txt: 'Perjalanan GrabCar anda: RM18.00. Terima kasih!', mer: 'GrabCar', cat: 'Pengangkutan', art: 'automobile', artTone: 'mint', amt: 18 },
+    { src: 'MAE', ic: 'bank', tone: 'cream', txt: 'Pembayaran DuitNow QR RM8.90 kepada 99 SPEEDMART berjaya', mer: '99 Speedmart', cat: 'Barang dapur', art: 'shopping_cart', artTone: 'peach', amt: 8.9 },
+    { src: 'Shopee', ic: 'shopping_bags', tone: 'peach', txt: 'Pembayaran RM25.40 untuk pesanan anda telah diterima', mer: 'Shopee', cat: 'Belanja', art: 'package', artTone: 'lilac', amt: 25.4 }
+  ];
+  let fi = 0;
+  const notif = $('#notif'), list = $('#hList');
+  const cycle = () => {
+    const f = feed[fi++ % feed.length];
+    $('#nSrc').textContent = f.src; $('#nTxt').textContent = f.txt;
+    const ni = $('#nIc'); ni.className = 'ni ' + f.tone; ni.querySelector('img').src = `img/${f.ic}.webp`;
+    notif.classList.remove('fly'); notif.classList.add('show');
+    setTimeout(() => {
+      notif.classList.add('fly'); notif.classList.remove('show');
+      setTimeout(() => {
+        const row = document.createElement('div');
+        row.className = 'tx new';
+        row.innerHTML = `<span class="ic ${f.artTone}"><img src="img/${f.art}.webp" alt=""></span><div><b>${f.mer}</b><small>${f.cat} · baru tadi</small></div><strong>-${rm(f.amt)}</strong>`;
+        list.prepend(row);
+        setTimeout(() => row.classList.remove('new'), 1800);
+        if (list.children.length > 4) list.lastElementChild.remove();
+        spentToday += f.amt; count++;
+        if (spentToday > 140) { spentToday = 23.5; count = 2; }
+        heroState();
+      }, 550);
+    }, 2300);
+  };
+  if (!reduce) { setTimeout(cycle, 1200); setInterval(cycle, 5200); }
+
+  // hero phone gentle tilt following the pointer
+  const hp = $('#heroPhone');
+  if (!reduce && matchMedia('(hover:hover)').matches) {
+    addEventListener('pointermove', e => {
+      const x = e.clientX / innerWidth - .5, y = e.clientY / innerHeight - .5;
+      hp.style.transform = `rotateY(${x * 10}deg) rotateX(${-y * 8}deg)`;
+    });
+  }
+
+  /* ---------- gallery: drag + arrows ---------- */
+  const g = $('#gallery');
+  let down = false, sx = 0, sl = 0, moved = false;
+  g.addEventListener('pointerdown', e => { if (e.pointerType !== 'mouse') return; down = true; moved = false; sx = e.clientX; sl = g.scrollLeft; g.classList.add('drag'); });
+  addEventListener('pointermove', e => { if (!down) return; const dx = e.clientX - sx; if (Math.abs(dx) > 3) moved = true; g.scrollLeft = sl - dx; });
+  addEventListener('pointerup', () => { if (!down) return; down = false; g.classList.remove('drag'); });
+  const step = () => (g.querySelector('.gal-item')?.offsetWidth || 300) + 28;
+  $('#galPrev').onclick = () => g.scrollBy({ left: -step(), behavior: 'smooth' });
+  $('#galNext').onclick = () => g.scrollBy({ left: step(), behavior: 'smooth' });
+
+  /* ---------- budget slider ---------- */
+  const range = $('#bRange'), SPENT = 1188.4;
+  const bud = () => {
+    const b = +range.value, rem = b - SPENT, over = rem < 0, f = SPENT / b;
+    range.style.setProperty('--p', ((b - range.min) / (range.max - range.min) * 100) + '%');
+    $('#bOut').textContent = 'RM' + b.toLocaleString('en-MY');
+    $('#bLabel').textContent = over ? 'Melebihi bajet' : 'Boleh belanja hari ini';
+    $('#bLabel').style.color = over ? 'var(--danger)' : '';
+    $('#bAllow').textContent = over ? rm(-rem) : rm(rem / DAYS_LEFT);
+    $('#bAllow').style.color = over ? 'var(--danger)' : '';
+    $('#bLeft').textContent = over ? `lebih daripada bajet RM${b.toLocaleString('en-MY')}` : `Baki ${rm(rem)} · ${DAYS_LEFT} hari lagi`;
+    $('#bPct').textContent = `${Math.round(f * 100)}% digunakan`;
+    paintSegs($('#bSegs'), f, over);
+  };
+  range.addEventListener('input', bud); bud();
+
+  /* ---------- iPhone: paste demo ---------- */
+  const amt = $('#eAmt'), mer = $('#eMer'), cat = $('#eCat'), paste = $('#ePaste'), fMer = $('#fMer');
+  const pasteDemo = () => {
+    amt.textContent = 'RM0.00'; mer.innerHTML = '&nbsp;'; cat.textContent = 'Lain-lain';
+    paste.style.transform = 'scale(.92)';
+    setTimeout(() => {
+      paste.style.transform = '';
+      const target = 45.8, t0 = performance.now();
+      const tick = t => { const p = Math.min((t - t0) / 700, 1); amt.textContent = rm(target * (1 - Math.pow(1 - p, 3))); if (p < 1) requestAnimationFrame(tick); };
+      requestAnimationFrame(tick);
+      const name = 'Petronas Jalan Ipoh'; let i = 0;
+      mer.classList.add('typing');
+      const typer = setInterval(() => { mer.textContent = name.slice(0, ++i); if (i >= name.length) { clearInterval(typer); mer.classList.remove('typing'); cat.textContent = 'Minyak'; fMer.classList.remove('hl'); void fMer.offsetWidth; fMer.classList.add('hl'); } }, 45);
+    }, 260);
+  };
+  if (reduce) { amt.textContent = 'RM45.80'; mer.textContent = 'Petronas Jalan Ipoh'; cat.textContent = 'Minyak'; }
+  else {
+    const iosIO = new IntersectionObserver(([e]) => { if (e.isIntersecting) { pasteDemo(); iosIO.disconnect(); setInterval(pasteDemo, 5000); } }, { threshold: .4 });
+    iosIO.observe($('#iphone'));
+  }
+})();
+</script>
+</body>
+</html>
