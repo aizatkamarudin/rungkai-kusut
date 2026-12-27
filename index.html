@@ -303,6 +303,30 @@
 .kk-mock .st{border-radius:999px;padding:2px 10px;font-size:12px;font-weight:600;white-space:nowrap}
 .prod-kk li::before{color:#C8F04B}
 @media (max-width:900px){.prod-kk{grid-template-columns:minmax(0,1fr)}}
+.prod-ac{background:#D6F1CB;color:#111A15;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:clamp(24px,4vw,56px);align-items:center}
+.prod-ac .tag{background:#14382B;color:#D6F1CB}
+.prod-ac h3 .serif{color:#2E9E5B}
+.prod-ac p{color:#3E4A42}
+.prod-ac li::before{color:#2E9E5B}
+.prod-ac .price{display:flex;align-items:baseline;gap:10px;margin:6px 0 22px;color:#3E4A42;font-size:15px}
+.prod-ac .price b{font-size:34px;font-weight:800;letter-spacing:-.03em;color:#14382B}
+.prod-ac .btn-ac{background:#14382B;color:#fff}
+.prod-ac .btn-ac::before{background:#2E9E5B}
+.ac-mock{width:min(300px,100%);background:#fff;border-radius:28px;padding:16px;display:flex;flex-direction:column;gap:10px;font-size:14px;box-shadow:0 30px 60px -30px rgba(20,56,43,.5);justify-self:center}
+.ac-mock .ac-hero{background:#D6F1CB;border-radius:20px;padding:14px 16px;position:relative}
+.ac-mock .ac-hero small{font-weight:600;color:#14382B}
+.ac-mock .ac-hero b{display:block;font-size:34px;font-weight:800;letter-spacing:-.04em;line-height:1.1;font-variant-numeric:tabular-nums}
+.ac-mock .ac-hero img{position:absolute;right:12px;top:10px;width:54px}
+.ac-mock .segs{display:flex;gap:4px;margin-top:10px}
+.ac-mock .segs i{flex:1;height:14px;border-radius:5px;background:rgba(255,255,255,.75)}
+.ac-mock .segs i.on{background:#2E9E5B}
+.ac-mock .tx{display:flex;align-items:center;gap:10px;padding:4px 2px}
+.ac-mock .tx img{width:34px;height:34px;padding:6px;border-radius:12px;background:#FCEFD3}
+.ac-mock .tx span{flex:1;min-width:0;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ac-mock .tx span small{display:block;font-weight:400;font-size:12px;color:#6A716B}
+.ac-mock .tx b{font-variant-numeric:tabular-nums}
+.ac-mock .tx b.in{color:#1F8A4C}
+@media (max-width:900px){.prod-ac{grid-template-columns:minmax(0,1fr)}}
 </style>
 <script>
   // Mark JS as available (enables loader + animation states). Failsafe: never leave the loader up.
@@ -605,7 +629,7 @@
         <span class="eyebrow">Produk kami · Our products</span>
         <h2 class="h2 split-lines">Ready-made systems,<br><span class="serif">ready today.</span></h2>
       </div>
-      <p class="lead">Software we build once and run for many businesses. Start with a free trial, no setup fee, no contract.</p>
+      <p class="lead">Software we build once and run for many people. KadKerja for workshops, and AutoCatat, a free spending tracker for everyone.</p>
     </div>
     <div class="prod-grid">
       <a href="/kadkerja/" class="prodcard prod-kk tilt">
@@ -623,6 +647,22 @@
           <div class="rw"><span class="pl">BNK 4417</span><span class="t">Sebut harga belum dibalas</span><span class="st" style="background:#E5533D;color:#fff">Tinggi</span></div>
           <div class="rw"><span class="pl">WA 7712 K</span><span class="t">Siap, belum diambil</span><span class="st" style="background:#FBEEDB;color:#8A5300">Sederhana</span></div>
           <div class="rw"><span class="pl">VGT 908</span><span class="t">Servis 70,000 km</span><span class="st" style="background:#E4ECFD;color:#2A4FA8">Dalam kerja</span></div>
+        </div>
+      </a>
+      <a href="/autocatat/" class="prodcard prod-ac tilt">
+        <div>
+          <span class="tag">AutoCatat · Aplikasi telefon</span>
+          <h3>Setiap ringgit <span class="serif">tercatat sendiri.</span></h3>
+          <p>A personal spending tracker that logs payments automatically from TNG eWallet, MAE, CIMB OCTO, Grab and Shopee notifications. Everything stays on your phone.</p>
+          <ul><li>Auto-records spending from payment alerts (Android)</li><li>Daily safe-to-spend amount from your monthly budget</li><li>No account, no ads, no Internet permission</li></ul>
+          <div class="price"><b>Percuma</b>Coming soon to Google Play &amp; App Store</div>
+          <span class="btn btn-ac">Lihat AutoCatat <span class="arr">→</span></span>
+        </div>
+        <div class="ac-mock" aria-hidden="true">
+          <div class="ac-hero"><small>Boleh belanja hari ini</small><b>RM47.58</b><img src="/autocatat/img/purse.webp" alt="" loading="lazy"><div class="segs"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i><i></i><i></i><i></i></div></div>
+          <div class="tx"><img src="/autocatat/img/hot_beverage.webp" alt="" loading="lazy"><span>Kopi Saya<small>Makan · TNG eWallet</small></span><b>-RM12.50</b></div>
+          <div class="tx"><img src="/autocatat/img/automobile.webp" alt="" loading="lazy" style="background:#D6F1CB"><span>GrabCar<small>Pengangkutan · Grab</small></span><b>-RM18.00</b></div>
+          <div class="tx"><img src="/autocatat/img/money_bag.webp" alt="" loading="lazy" style="background:#D6F1CB"><span>Gaji Disember<small>Masuk · MAE</small></span><b class="in">+RM3,200</b></div>
         </div>
       </a>
     </div>
@@ -834,6 +874,7 @@
         <a href="#services">Services</a><a href="/data-checker/">Data Checker</a>
         <a href="#works">Works</a><a href="/kos-kerja-manual/">Kalkulator kos</a>
         <a href="/kadkerja/">KadKerja</a><a href="https://kadkerja.rungkaikusut.com/">KadKerja log in</a>
+        <a href="/autocatat/">AutoCatat</a><a href="/autocatat/privacy/">AutoCatat privacy</a>
         <a href="#why">Why us</a><a href="/pdpa-scanner/">PDPA Scanner</a>
         <a href="#contact">Contact</a><a href="mailto:hello@rungkaikusut.com">Email us</a>
         <a href="/assets/docs/prudente-tech-company-profile.pdf?v=2" download="Prudente-Tech-Company-Profile.pdf">Company profile (PDF)</a>
