@@ -157,6 +157,13 @@ h2{margin:8px 0 0;font-size:clamp(30px,3.8vw,48px);line-height:1.05;letter-spaci
 .dark li{display:flex;gap:12px;align-items:flex-start}
 .dark li i{width:9px;height:9px;border-radius:50%;flex:none;margin-top:8px}
 
+/* demo video */
+.demo{display:grid;grid-template-columns:minmax(0,300px) minmax(0,1fr);gap:32px;align-items:center;margin-top:28px}
+.demo video{display:block;width:100%;height:auto;aspect-ratio:9/16;border-radius:24px;background:var(--ground)}
+.demo h3{margin:0;font-size:26px;font-weight:600;letter-spacing:-.6px}
+.demo p{margin:10px 0 20px;color:var(--ink2);max-width:42ch}
+@media (max-width:620px){.demo{grid-template-columns:minmax(0,1fr)}.demo video{max-width:300px;margin-inline:auto}}
+
 /* fit */
 .fit{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px;margin-top:26px}
 .fit h3{margin:0;font-size:19px;font-weight:600}
@@ -240,7 +247,7 @@ footer a:hover{color:var(--ink)}
         <span class="eyebrow"><span>Baru</span> Untuk bengkel kereta di Malaysia</span>
         <h1>Bengkel <em>tanpa kertas.</em></h1>
         <p class="lede">Kad kerja, sebut harga WhatsApp dan invois dalam satu telefon. Pelanggan tahu kereta dah siap tanpa perlu call.</p>
-        <div class="hero-cta"><a class="btn lime big" data-app href="https://kadkerja.rungkaikusut.com/">Cuba percuma 14 hari</a><a class="btn white big" href="#cara">Lihat cara guna</a></div>
+        <div class="hero-cta"><a class="btn lime big" data-app href="https://kadkerja.rungkaikusut.com/">Cuba percuma 14 hari</a><a class="btn white big" href="#cara">Tonton demo</a></div>
         <div class="assure"><span>Tiada kad diperlukan</span><span>Guna di telefon & komputer</span><span>BM & English</span></div>
       </div>
 
@@ -285,6 +292,10 @@ footer a:hover{color:var(--ink)}
         <div class="kicker">Cara guna</div>
         <h2>Empat langkah, dari kereta masuk sampai bayar.</h2>
         <p class="sub">Setiap kereta bergerak di papan kerja anda. Mesej WhatsApp ditulis automatik, anda cuma tekan hantar.</p>
+        <div class="demo">
+          <video controls playsinline preload="none" width="720" height="1280" poster="/kadkerja/media/kadkerja-demo.jpg" aria-label="Video demo KadKerja, 53 saat"><source src="/kadkerja/media/kadkerja-demo.mp4" type="video/mp4"></video>
+          <div class="demo-t"><h3>Tengok dalam 53 saat</h3><p>Ikut satu kereta dari kaunter sampai invois. Video ini guna paparan dan data contoh.</p><a class="btn lime" data-app href="https://kadkerja.rungkaikusut.com/">Cuba percuma 14 hari</a></div>
+        </div>
         <div class="steps">
           <div class="step"><span class="n">01</span><h3>Kereta masuk</h3><p>Isi plat, model, nombor pelanggan dan masalah. Kurang seminit.</p><div class="bar"><i style="width:15%"></i></div></div>
           <div class="step"><span class="n">02</span><h3>Hantar sebut harga</h3><p>Tambah upah dan alat ganti. Sebut harga dihantar terus ke WhatsApp pelanggan.</p><div class="bar"><i style="width:35%"></i></div></div>
