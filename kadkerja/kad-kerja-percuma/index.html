@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="ms">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Kad Kerja Bengkel Percuma: Isi, Cetak atau Simpan PDF</title>
+<meta name="description" content="Buat kad kerja (job card) bengkel kereta atau motor secara percuma. Isi plat, masalah, kerja dan harga, kemudian cetak atau simpan PDF. Tanpa daftar.">
+<meta name="theme-color" content="#EEEEF2">
+<meta property="og:title" content="Kad Kerja Bengkel Percuma: Isi, Cetak atau Simpan PDF">
+<meta property="og:description" content="Buat kad kerja (job card) bengkel kereta atau motor secara percuma. Isi plat, masalah, kerja dan harga, kemudian cetak atau simpan PDF. Tanpa daftar.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://rungkaikusut.com/kadkerja/kad-kerja-percuma/">
+<meta property="og:site_name" content="Rungkai Kusut">
+<meta property="og:image" content="https://rungkaikusut.com/og-image.png">
+<link rel="canonical" href="https://rungkaikusut.com/kadkerja/kad-kerja-percuma/">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="/assets/kadkerja.css?v=1">
+</head>
+<body>
+<header class="nav"><div class="wrap"><div class="nav-in">
+  <a class="logo" href="/kadkerja/" aria-label="KadKerja"><span class="mk" aria-hidden="true"><i></i><i></i><i></i><i></i></span><span><b>KadKerja</b><small>by Rungkai Kusut</small></span></a>
+  <nav class="links" aria-label="Menu"><a href="/kadkerja/kad-kerja-percuma/">Kad kerja percuma</a><a href="/kadkerja/contoh-job-card-bengkel/">Panduan</a><a href="/kadkerja/#harga">Harga</a></nav>
+  <a class="btn ink" href="/kadkerja/">Lihat KadKerja</a>
+</div></div></header>
+<main>
+<div class="wrap">
+<div class="top"><h1>Kad kerja bengkel, percuma</h1><p>Isi butiran kereta atau motor, kemudian cetak atau simpan sebagai PDF. Tak perlu daftar.</p></div>
+<div class="tool">
+<form class="form" id="f" autocomplete="off">
+  <fieldset><legend>Bengkel anda</legend><div class="g">
+    <label class="full">Nama bengkel<input id="bengkel" maxlength="60"></label>
+    <label>Telefon<input id="btel" inputmode="tel" maxlength="20"></label>
+    <label>No. kad<input id="no" maxlength="20"></label>
+    <label class="full">Alamat<input id="alamat" maxlength="120"></label>
+  </div></fieldset>
+  <fieldset><legend>Kenderaan dan pelanggan</legend><div class="g">
+    <label>No. plat<input id="plat" maxlength="12" placeholder="VGT 908"></label>
+    <label>Model<input id="model" maxlength="40" placeholder="Myvi 1.5"></label>
+    <label>Nama pelanggan<input id="nama" maxlength="50"></label>
+    <label>Telefon pelanggan<input id="tel" inputmode="tel" maxlength="20"></label>
+    <label>Bacaan meter (km)<input id="km" inputmode="numeric" maxlength="9"></label>
+    <label>Tarikh masuk<input id="tarikh" type="date"></label>
+    <label class="full">Masalah atau permintaan pelanggan<textarea id="masalah" maxlength="500" placeholder="Contoh: brek berbunyi, servis minyak hitam"></textarea></label>
+    <label>Mekanik<input id="mekanik" maxlength="40"></label>
+    <label>Janji siap<input id="siap" maxlength="40" placeholder="Esok petang"></label>
+  </div></fieldset>
+  <fieldset><legend>Kerja dan alat ganti</legend>
+    <div class="item ih" aria-hidden="true"><span>Perkara</span><span>Kuantiti</span><span>Harga (RM)</span><span></span></div>
+    <div id="items"></div>
+    <button class="btn ghost" type="button" id="add">Tambah baris</button>
+    <p class="hint">Harga ialah harga seunit. Jumlah dikira sendiri.</p>
+  </fieldset>
+</form>
+<div class="side">
+  <div class="acts"><button class="btn lime" type="button" id="print">Cetak atau simpan PDF</button><button class="btn white" type="button" id="blank">Cetak borang kosong</button><button class="btn white" type="button" id="new">Kad baru</button></div>
+  <div class="sheet" id="sheet" aria-label="Pratonton kad kerja"></div>
+  <p class="hint">Butiran pelanggan tidak dihantar kepada kami. Hanya maklumat bengkel dan nombor kad terakhir disimpan dalam pelayar anda, supaya tak perlu taip semula.</p>
+</div>
+</div>
+<section class="band"><div><h2>Nak simpan sejarah setiap kereta?</h2><p>Kad cetak selesai untuk hari ini. Bila pelanggan yang sama datang semula, KadKerja tunjuk semua kerja lepas ikut nombor plat. RM49 sebulan, cuba percuma 14 hari tanpa kad bank.</p></div><a class="btn lime" href="/kadkerja/?utm_source=kad-kerja-percuma">Lihat cara KadKerja berfungsi</a></section><section class="more"><h2>Baca lagi</h2><ul><li><a href="/kadkerja/contoh-job-card-bengkel/">Contoh job card bengkel dan cara isi</a></li><li><a href="/kadkerja/cara-urus-bengkel-kecil/">Cara urus bengkel kecil supaya kerja tak tercicir</a></li><li><a href="/kadkerja/buku-vs-sistem-digital/">Buku atau sistem digital: mana sesuai untuk bengkel anda?</a></li></ul></section></div>
+</main>
+<footer><div class="wrap"><span>© 2026 KadKerja by Rungkai Kusut · Kuala Lumpur</span><nav aria-label="Pautan"><a href="/kadkerja/kad-kerja-percuma/">Kad kerja percuma</a><a href="/kadkerja/">KadKerja</a><a href="/">Rungkai Kusut</a><a href="mailto:hello@rungkaikusut.com">Emel</a></nav></div></footer>
+<script>
+(function(){
+  var $=function(i){return document.getElementById(i)},KEY='kk-percuma';
+  var ids=['bengkel','btel','alamat','no','plat','model','nama','tel','km','tarikh','masalah','mekanik','siap'];
+  function load(){try{return JSON.parse(localStorage.getItem(KEY))||{}}catch(e){return {}}}
+  function save(o){try{localStorage.setItem(KEY,JSON.stringify(o))}catch(e){}}
+  function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+  function today(){var d=new Date();return d.getFullYear()+'-'+('0'+(d.getMonth()+1)).slice(-2)+'-'+('0'+d.getDate()).slice(-2)}
+  function num(s){var n=parseFloat(String(s).replace(/,/g,''));return isFinite(n)&&n>0?n:0}
+  function rm(n){return n.toLocaleString('en-MY',{minimumFractionDigits:2,maximumFractionDigits:2})}
+  function next(s){var m=/^(.*?)(\d+)$/.exec(s||'');if(!m)return 'KK-001';var n=String(parseInt(m[2],10)+1);while(n.length<m[2].length)n='0'+n;return m[1]+n}
+  function row(focus){
+    var d=document.createElement('div');d.className='item';
+    d.innerHTML='<input class="p" maxlength="80" aria-label="Perkara"><input class="n q" inputmode="decimal" value="1" maxlength="5" aria-label="Kuantiti"><input class="n h" inputmode="decimal" maxlength="10" aria-label="Harga seunit RM"><button type="button" aria-label="Buang baris">×</button>';
+    d.querySelector('button').onclick=function(){d.remove();if(!$('items').children.length)row();draw()};
+    $('items').appendChild(d);if(focus)d.querySelector('.p').focus();
+  }
+  function html(v,items,blank){
+    var t=0,body='';
+    items.forEach(function(i){var a=Math.round(i.q*i.h*100)/100;t+=a;body+='<tr><td>'+esc(i.p)+'</td><td class="n q">'+(i.q||'')+'</td><td class="n">'+(i.h?rm(i.h):'')+'</td><td class="n">'+(i.h?rm(a):'')+'</td></tr>'});
+    for(var k=items.length;k<(blank?10:5);k++)body+='<tr><td></td><td></td><td></td><td></td></tr>';
+    var dt=v.tarikh?v.tarikh.split('-').reverse().join('/'):'';
+    function c(l,x,cl){return '<div><small>'+l+'</small><span class="'+(cl||'')+'">'+esc(x||'')+'</span></div>'}
+    return '<div class="s-h"><div><b>'+esc(v.bengkel||(blank?'':'Nama bengkel'))+'</b>'+esc([v.alamat,v.btel].filter(Boolean).join(' · '))+'</div><div class="r"><b>KAD KERJA</b>'+(blank?'No. ____________':esc(v.no||''))+'</div></div>'
+    +'<div class="s-g">'+c('No. plat',(v.plat||'').toUpperCase(),'pl')+c('Model',v.model)+c('Bacaan meter (km)',v.km)+c('Pelanggan',v.nama)+c('Telefon',v.tel)+c('Tarikh masuk',dt)+c('Mekanik',v.mekanik)+c('Janji siap',v.siap)+c('Tarikh siap','')+'</div>'
+    +'<div class="s-b"><small>Masalah atau permintaan pelanggan</small>'+esc(v.masalah||'')+'</div>'
+    +'<table><thead><tr><th>Kerja dan alat ganti</th><th class="n q">Kuantiti</th><th class="n">Harga (RM)</th><th class="n">Jumlah (RM)</th></tr></thead><tbody>'+body+'</tbody><tfoot><tr><td colspan="3">Jumlah</td><td class="n">'+(t?rm(t):'')+'</td></tr></tfoot></table>'
+    +'<div class="s-sign"><div>Tandatangan pelanggan (setuju kerja dibuat)</div><div>Tandatangan bengkel</div></div>'
+    +'<div class="s-f">Dibuat percuma di rungkaikusut.com/kadkerja</div>';
+  }
+  function vals(){var v={};ids.forEach(function(i){v[i]=$(i).value.trim()});return v}
+  function items(){return [].map.call($('items').children,function(d){return {p:d.querySelector('.p').value.trim(),q:num(d.querySelector('.q').value),h:num(d.querySelector('.h').value)}}).filter(function(i){return i.p||i.h})}
+  function keep(){var v=vals();save({bengkel:v.bengkel,btel:v.btel,alamat:v.alamat,no:v.no})}
+  function draw(){$('sheet').innerHTML=html(vals(),items())}
+  function out(){document.body.classList.add('print-card');window.print()}
+  window.addEventListener('afterprint',function(){setTimeout(function(){document.body.classList.remove('print-card');draw()},800)});
+  $('f').addEventListener('input',function(){keep();draw()});
+  $('f').addEventListener('submit',function(e){e.preventDefault()});
+  $('add').onclick=function(){row(true)};
+  $('print').onclick=function(){draw();out()};
+  $('blank').onclick=function(){var v=vals();$('sheet').innerHTML=html({bengkel:v.bengkel,btel:v.btel,alamat:v.alamat},[],true);out()};
+  $('new').onclick=function(){var n=next($('no').value);ids.slice(4).forEach(function(i){$(i).value=''});$('no').value=n;$('tarikh').value=today();$('items').innerHTML='';row();row();keep();draw();$('plat').focus()};
+  var s=load();['bengkel','btel','alamat'].forEach(function(i){$(i).value=s[i]||''});
+  $('no').value=s.no||'KK-001';$('tarikh').value=today();row();row();draw();
+})();
+</script>
+</body>
+</html>
